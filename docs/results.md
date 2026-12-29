@@ -43,6 +43,26 @@ LAB 按 IMU 原点计分，使用整数纳秒匹配，真值插值要求两侧�
 - [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) 本地改版在 LAB 使用按曝光切分的激光和 IMU，匹配步长为 3，扫描与地图滤波体素均为 20 cm。输出时间戳与 LPLI-SLAM 完全一致。
 - UZH 使用合并重复时间戳、排除孤立跳点后的 IMU 参考轨迹。Indoor02 以至少 100 ms 的曝光间隔筛选，平均 7.69 Hz。离线利用部分动捕参考角速度和陀螺数据进行对时，用标定杆臂把两条估计轨迹都换到动捕标记原点。该组使用 321 个时刻，不能与后文 418 个时刻的旧回放直接相减。
 
+### 轨迹图的读法与来源
+
+[首页全程图和局部图](../README.md#轨迹对比与误差曲线)采用上表的 LAB 和 Oxford 05 最近一轮记录。各方法的位姿先换到对应的参考测点，在全部评分时刻上各做一次 SE(3) 对齐。绘图时从所有轨迹减去首个参考位置，以同一个原点表示坐标。左图按相同的米制比例绘制 X、Y 两轴，起点与终点标在参考轨迹上。
+
+右侧每个点取当时的三维位置距离，包含 Z 方向，按曝光时间连线，无平滑和峰值裁剪。各面板的纵轴范围不同。图例数值取各曲线全部评分点的均方根。图中的 FAST-LIO2 (mod.) 指本地改版，FAST-LIVO2 LVI 和 LIO 分别对应开启和关闭视觉。
+
+Oxford 的在线位姿在第 3,614 个评分时刻（728.79 秒）首次应用回环修正。此前，前端与在线输出的原始位置一致。由于各自的全程对齐变换使用了不同的后段轨迹，早期对齐误差也会不同。竖虚线标记修正首次用于发布位姿的时刻，不能用来推算回环算法的耗时。
+
+局部图以每组 LPLI-SLAM 前端三维误差的全程最大值为中心，取前后各 2 秒内所有评分点，沿用原有对齐变换。下表为该时刻的前端位置减参考位置，各分量保留符号。峰值反映单个时刻，不能当作全程 RMSE。
+
+| 序列 | 时间 (s) | ΔX (cm) | ΔY (cm) | ΔZ (cm) | 三维距离 (cm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| LAB Survey 2 | 112.61 | −4.73 | −4.21 | +1.53 | 6.52 |
+| Oxford Christ Church 05 | 751.99 | +9.06 | −6.28 | +43.82 | 45.19 |
+
+**图表署名与许可**　LPLI-SLAM 贡献者于 2026-12-29 将数据集的参考轨迹与本地回放的估计结果配对、对齐并绘图，标注起终点和误差，另绘制峰值附近的局部轨迹。原发布者未为本项目背书。下列许可分别适用于对应的图表。分享时请保留署名、来源和许可链接，注明修改，限非商业使用，改编请按相同许可分享。
+
+- [LAB 全程图](figures/lab-survey-2.png)与[局部图](figures/lab-survey-2-detail.png)基于 [Hilti SLAM Challenge 2021](https://huggingface.co/datasets/Hilti-Research/hilti-slam-challenge-2021) 的 LAB Survey 2，按 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) 分享。Michael Helmberger 等，2022，[The Hilti SLAM Challenge Dataset](https://doi.org/10.1109/LRA.2022.3183759)。[完整作者与原始数据说明](demo/README.md#来源与许可--attribution)。
+- [Oxford 全程图](figures/oxford-christ-church-05.png)与[局部图](figures/oxford-christ-church-05-detail.png)基于 [Oxford Spires Dataset](https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/) 的 Christ Church 05，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 分享。Yifu Tao, Miguel Ángel Muñoz-Bañón, Lintong Zhang, Jiahao Wang, Lanke Frank Tarimo Fu, Maurice Fallon. *The Oxford Spires Dataset: Benchmarking Large-Scale LiDAR-Visual Localisation, Reconstruction and Radiance Field Methods*. International Journal of Robotics Research, 2025. [研究团队的引用与许可说明](https://github.com/ori-drs/oxford_spires_dataset#license)。
+
 ### LAB 点线视觉的连续片段
 
 [PL-VIO](https://github.com/HeYijia/PL-VIO) 和 [PL-VINS](https://github.com/cnqiangfu/PL-VINS) 使用本机单目加 IMU 回放、各自的上游噪声参数，不输入激光。按原始曝光的整数纳秒取交集，仅保留两者都报告有效位姿、其他三种方法也有位姿且参考有效的时刻。

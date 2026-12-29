@@ -18,6 +18,7 @@
 ## 演示与本地转换
 
 - [LAB 视频和预览图](docs/demo/README.md)是 Hilti SLAM Challenge 2021 的改编，按 CC BY-NC-SA 3.0 分享。两份媒体均固定路径和 SHA-256。独立生成的合成示例与 LAB 无关。
+- [定位轨迹与误差图](docs/results.md#轨迹图的读法与来源)按数据来源分别授权。两张 LAB 图遵循 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)，两张 Oxford Spires 图遵循 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。四张 PNG 均固定路径和 SHA-256。
 - [LAB 转换器](lvi/scripts/prepare_lab.py)在本地调用 [rosbags 0.11.2](https://pypi.org/project/rosbags/0.11.2/) 和系统 Python 科学计算库，提供独立的[转换环境清单](lvi/requirements-lab.txt)。这些库不随包提供。转换依赖按版本安装，未像合成房间示例那样锁定全部轮子哈希。
 
 ## 排除的资料
@@ -34,8 +35,9 @@
 | FAST-LIO、ORB-SLAM3 及受相应许可覆盖的修改 | 按[定位许可索引](lvi/LICENSE)分别保留 GPL v2、GPL v3 及文件级声明。研究用途限制不叠加到这些代码。 |
 | 原工程已标注 MIT 的 ROS 接口 | 独立保留 [MIT 通知](lvi/src/interfaces/LICENSE)。不会把调用者一并授权为 MIT。 |
 | 本地安装的库、工具、模型和服务 | 使用者另行准备。语义模块可直接使用本地标注。若启用 SAM、外部标注或文本编码器，见[可选依赖条款与数据传输](semantic-mapping/THIRD_PARTY.md)。 |
+| LAB 与 Oxford 评测图 | 见[四张评测图的来源与各自许可](docs/results.md#轨迹图的读法与来源)。 |
 | 基于 LAB 改编的视频与截图 | 仅限[列出的两个文件](docs/demo/README.md)，按 CC BY-NC-SA 3.0 授权。 |
 
-本次 GitHub 交付限于未组装源码和两份演示媒体。请勿上传本地组装目录、词典、训练模型、实测配置、已链接程序或容器。二进制及组合分发需要另行评估 GPL 版本、ROS 依赖兼容性、对应源码和通知要求。源码与二进制的核对范围不同，见[定位分发说明](lvi/THIRD_PARTY.md#发行范围和核验)。
+本次 GitHub 交付限于未组装源码及配套文档、两份演示媒体和四张评测图。请勿上传本地组装目录、词典、训练模型、实测配置、已链接程序或容器。二进制及组合分发需要另行评估 GPL 版本、ROS 依赖兼容性、对应源码和通知要求。源码与二进制的核对范围不同，见[定位分发说明](lvi/THIRD_PARTY.md#发行范围和核验)。
 
 运行 `python3 -B tools/check.py layout` 核查仓库清单、许可文件、ROS 包声明、链接和媒体摘要。组装后再用 `python3 -B lvi/scripts/notices.py --assembled "$LVI_LOCAL"` 检查外部源码及许可。权利依据和文件完整性需要分别核实。

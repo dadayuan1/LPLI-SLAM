@@ -14,6 +14,10 @@ from tempfile import TemporaryDirectory
 ROOT = Path(__file__).resolve().parents[1]
 # Only these reviewed adaptations are distributed. Never allow a whole extension.
 MEDIA = {
+    "docs/figures/lab-survey-2.png": "affb73b7f2fb280f6bbdde26ab63ff197e19a119acf5962b7c2862a92a4f423f",
+    "docs/figures/lab-survey-2-detail.png": "ca738a6e8671e9da35858621b884f9d9099b24796affba5172d129fb667ee26e",
+    "docs/figures/oxford-christ-church-05.png": "dea0122b412a52b284ad46b063a6a45679ea46d0d3bb1923bbebb170157e44a2",
+    "docs/figures/oxford-christ-church-05-detail.png": "6ac9111bfdb95804abc2b6faccf9be3fbe494f9342314978c97a62939faec88e",
     "docs/demo/lab-survey-2.jpg": "a56ada03c9afbba57db4ca75d671d2e0bed93de7a4c01d6079158af9bbd5bb6b",
     "docs/demo/lab-survey-2.mp4": "fcc34e7526df695f92a47e6031bcda2be1540bcebcc283f5296b9f72680b3f90",
 }
@@ -88,7 +92,7 @@ def check_layout():
         if name in MEDIA:
             if (path.stat().st_size > 10 * 1024**2
                     or hashlib.sha256(path.read_bytes()).hexdigest() != MEDIA[name]):
-                raise ValueError(f"unreviewed demo media: {name}")
+                raise ValueError(f"unreviewed media: {name}")
             continue
         if (path.stat().st_size > 1024**2 or path.suffix.lower() in PRIVATE_EXT
                 or path.name.lower().startswith(("orbvoc.", ".env"))):

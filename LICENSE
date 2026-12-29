@@ -50,3 +50,6 @@ Component notices for the combined source distribution
   implements a data protocol documented in docs/wire.md. See THIRD_PARTY.md.
 * The two LAB media files in docs/demo/ are adaptations under
   CC BY-NC-SA 3.0. See docs/demo/README.md for attribution and terms.
+* The LAB plots in docs/figures/ are adaptations under CC BY-NC-SA 3.0.
+  The Oxford Spires plots are adaptations under CC BY-NC-SA 4.0.
+  See docs/results.md for attribution, modifications and license links.

@@ -42,6 +42,35 @@
 
 [更多实测](docs/results.md#其他序列与覆盖范围)包括 Oxford Christ Church 03 同一片段的两次 10 Hz 回放（1.041 / 1.054 cm）、NTU VIRAL EEE 03 有参考的部分（3.036 cm）及 Newer College 06 短片段（5.229 cm）。
 
+### 轨迹对比与误差曲线
+
+左图叠加前端轨迹（蓝色实线）与真值（黑色虚线），圆点和方块分别标记起点与终点。右上图展示 LPLI-SLAM 各阶段的三维位置误差，右下图对比同一时刻的前端与其他里程计。横轴从首个评分时刻开始计时。曲线保留全部评分点，图例中的数值为全程 RMSE（cm）。
+
+**LAB Survey 2** · 1,353 个时刻。全程没有回环，前端、在线和最终轨迹重合。
+
+[![LAB 俯视轨迹与逐时刻三维位置误差，LPLI-SLAM 全程 RMSE 为 1.705 cm，对比 FAST-LIO2 本地改版和 FAST-LIVO2 激光惯性模式](docs/figures/lab-survey-2.png)](docs/figures/lab-survey-2.png)
+
+**Oxford Christ Church 05** · 3,956 个时刻。右上图竖虚线标出在线回环修正首次生效的时刻（728.79 秒）。三条轨迹分别用全程数据拟合刚体变换，因此回环前的蓝、橙误差曲线也会有差别。
+
+[![Oxford 俯视轨迹与三维误差曲线，前端、在线和最终回修的 RMSE 分别为 19.579、18.926、9.690 cm，另与 FAST-LIVO2 两种模式对比](docs/figures/oxford-christ-church-05.png)](docs/figures/oxford-christ-church-05.png)
+
+<details>
+<summary>展开查看前端误差峰值前后两秒的 X、Y、Z 轨迹</summary>
+
+沿用全程对齐结果，横轴零点为各序列前端三维误差最大的时刻。纵轴是各方向的位置（m），蓝点标出该时刻的前端估计。
+
+**LAB** 在 112.61 秒达到峰值 6.52 cm，偏差主要在 X 和 Y 方向。
+
+[![LAB 峰值前后，真值与各方法在 X、Y、Z 三个方向的位置](docs/figures/lab-survey-2-detail.png)](docs/figures/lab-survey-2-detail.png)
+
+**Oxford** 在 751.99 秒达到峰值 45.19 cm，其中 Z 方向偏差为 43.82 cm。仅看俯视轨迹很难发现这部分高度误差。
+
+[![Oxford 峰值前后，Z 方向曲线显示前端和最终回修的高度差异](docs/figures/oxford-christ-church-05-detail.png)](docs/figures/oxford-christ-church-05-detail.png)
+
+</details>
+
+[读图方法与数据署名](docs/results.md#轨迹图的读法与来源) · LAB 图改编自 Hilti SLAM Challenge 2021（[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)），Oxford 图改编自 Oxford Spires（[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)）。
+
 ## 下载后先跑一个例子
 
 在 Ubuntu 22.04 x86_64 的仓库根目录执行。第一次安装需要访问 Python 软件源。已有依赖可跳过第一行。
@@ -128,4 +157,4 @@ python3 -B tools/check.py
 
 本仓库以源码形式供研究使用。**独立自研部分仅授权非商业研究**，许可允许在该范围内修改、复现实验并按原条件分享，商业用途需另获授权。详见[研究许可](LICENSE)。不要对第三方代码、受其许可约束的修改或已获授权的旧副本附加这一限制。
 
-各组件保留原许可，详见[第三方来源与许可](THIRD_PARTY.md)、[定位组件许可](lvi/LICENSE)及[贡献说明](CONTRIBUTING.md)。两个 LAB 演示文件适用[单独的数据许可](docs/demo/README.md)。原始数据包、词典、实测标定文件、训练权重和运行日志均未打包。
+各组件保留原许可，详见[第三方来源与许可](THIRD_PARTY.md)、[定位组件许可](lvi/LICENSE)及[贡献说明](CONTRIBUTING.md)。[LAB 演示](docs/demo/README.md)与[实测图表](docs/results.md#轨迹图的读法与来源)按各自的数据许可分享。原始数据包、词典、实测标定文件、训练权重和运行日志均未打包。

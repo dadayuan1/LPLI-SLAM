@@ -2,7 +2,7 @@
 
 从仓库根目录执行以下命令。修改前请阅读[定位规范](lvi/CONTRIBUTING.md)、[在线建图接口](online-mapping/README.md)、[语义建图规范](semantic-mapping/CONTRIBUTING.md)、[离线 NeRF](nerf-mapping/README.md) 和[第三方记录](THIRD_PARTY.md)。提交的内容须有明确来源和贡献权限。
 
-独立自研贡献须允许按[非商业研究许可](LICENSE)分发。上游衍生部分保留适用条款。请注明来源、改动和日期，勿将不同许可统一替换为研究许可。仓库只允许已经核对的两份 [LAB 演示](docs/demo/README.md)，新增或替换媒体需复核数据权限、署名、隐私与校验值。
+独立自研贡献须允许按[非商业研究许可](LICENSE)分发。上游衍生部分保留适用条款。请注明来源、改动和日期，勿将不同许可统一替换为研究许可。仓库媒体限于已核对的 [LAB 演示](docs/demo/README.md)和[实测图表](docs/results.md#轨迹图的读法与来源)，新增或替换媒体需复核数据权限、署名、隐私与校验值。
 
 ## 按模块验证
 
