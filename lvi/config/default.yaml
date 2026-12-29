@@ -1,0 +1,115 @@
+# Shared localization defaults. Sensor geometry, clocks and IMU noise are separate.
+
+base:
+  feature_extract_enable: false
+  point_filter_num: 1
+  max_iteration: 3
+  filter_size_surf: 0.5
+  filter_size_map: 0.1
+  cube_side_length: 1000.0
+  runtime_pos_log_enable: false
+  map_file_path: ./mid360_map.pcd
+  common:
+    lid_topic: /livox/exposure_lidar
+    imu_topic: /alphasense/imu
+    time_sync_en: false
+    time_offset_lidar_to_imu: 0.0
+  preprocess:
+    lidar_type: 1
+    blind: 0.5
+  mapping:
+    fov_degree: 360.0
+    det_range: 100.0
+    extrinsic_est_en: false
+    match_point_stride: 5
+  publish:
+    path_en: false
+    effect_map_en: false
+    map_en: false
+    scan_publish_en: true
+    dense_publish_en: false
+    scan_bodyframe_pub_en: false
+  pcd_save:
+    pcd_save_en: false
+    interval: -1
+    map_file_path: ./mid360_map.pcd
+  lvi_joint.exposure_framed: true
+  lvi_joint.lidar_residual_end_ns: 0
+  lvi_joint.profile: true
+  lvi_joint.wait_ms: 40
+  lvi_m2a.candidate_alignment: true
+  lvi_m5.enable_state_write: true
+  semantic.enabled: false
+  lvi_joint.prepare_early: true
+
+fast:
+  mapping.lidar_variance: 0.00025
+  lvi_joint.limit_visual_pose_step: false
+  lvi_m5.enable_line_residuals: true
+
+guide:
+  c2c5a.preview_match: true
+  camera_info_topic: /hilti/info
+  image_topic: /hilti/image
+  max_pose_extrapolation_ms: 120.0
+  orbslam3_settings: camera.yaml
+  transport_probe.reliable: true
+  visual.elsed.gradient_threshold: 70
+  visual.elsed.validation_threshold_rad: 0.08
+  visual.line_features: true
+  visual.remote_dense_query: true
+  visual.line.keyframe_min_length_px: 35.0
+
+camera:
+  ORBextractor.nFeatures: 1000
+  ORBextractor.scaleFactor: 1.2
+  ORBextractor.nLevels: 8
+  ORBextractor.iniThFAST: 15
+  ORBextractor.minThFAST: 10
+  Viewer.KeyFrameSize: 0.05
+  Viewer.KeyFrameLineWidth: 1.0
+  Viewer.GraphLineWidth: 0.9
+  Viewer.PointSize: 2.0
+  Viewer.CameraSize: 0.08
+  Viewer.CameraLineWidth: 3.0
+  Viewer.ViewpointX: 0.0
+  Viewer.ViewpointY: -0.7
+  Viewer.ViewpointZ: -1.8
+  Viewer.ViewpointF: 500.0
+
+profile:
+  joint_ba:
+    stride: 1
+    point_stride: 2
+    paced_imu: true
+    validated_tracks: true
+    track_gain: 0.3333333333333333
+    bounded: true
+    pipeline: false
+    fast_front: false
+    balanced: true
+    horizontal_reference_gain: 0.5
+    enabled: false
+    radar_voxel_m: 0.55
+    radar_sigma_m: 0.065
+    point_depth_weight: 0.25
+    pose_sigma_m: 0.025
+    attitude_sigma_rad: 0.006
+    position_gain: 1.0
+    reference: true
+    max_position_step_m: 0.08
+    joint_keyframe_stride: 2
+    causal_monocular_lever_ba: true
+    lever_fourfold_gate: true
+    inertial_consistency_check: 95pct_and_closer_to_inertial_v1
+  depth_method: guided
+  guided_scope: orb
+  ba_covariance_policy: joint_marginal_23
+  mode: point-lines
+  line_frontend: true
+  # Only the ORB initial map uses these bounds. Keep normal tracking unchanged.
+  initial_depth_span_m:
+    early: 0.05
+    late: 0.10
+  visual_point_weight: 96.0
+  visual_line_weight: 96.0

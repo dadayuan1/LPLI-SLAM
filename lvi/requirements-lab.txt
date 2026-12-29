@@ -1,0 +1,3 @@
+# LAB ROS1 conversion only. Ubuntu 22.04 system Python supplies NumPy,
+# SciPy, PyYAML and OpenCV. Use the dedicated environment in docs/lab.md.
+rosbags==0.11.2

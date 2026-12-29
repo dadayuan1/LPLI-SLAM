@@ -1,0 +1,7 @@
+# CPython 3.10, Linux x86_64, glibc >= 2.28. Use --require-hashes --only-binary=:all:.
+# numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+numpy==2.2.6 --hash=sha256:fc7b73d02efb0e18c000e9ad8b83480dfcd5dfd11065997ed4c6747470ae8915
+# scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+scipy==1.15.3 --hash=sha256:9e2abc762b0811e09a0d3258abee2d98e0c703eee49464ce0069590846f31d40
+# opencv_python-4.13.0.92-cp37-abi3-manylinux_2_28_x86_64.whl
+opencv-python==4.13.0.92 --hash=sha256:620d602b8f7d8b8dab5f4b99c6eb353e78d3fb8b0f53db1bd258bb1aa001c1d5

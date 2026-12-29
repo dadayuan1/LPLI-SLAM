@@ -1,0 +1,88 @@
+name: LPLI-SLAM
+on: [push, pull_request]
+permissions:
+  contents: read
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+jobs:
+  examples:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install synthetic demo and LAB converter prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake python3.10-venv libgl1 libglib2.0-0 python3-opencv python3-numpy python3-scipy python3-yaml
+      - name: Check the archive, room example and LAB message conversion
+        run: |
+          export PATH=/usr/bin:/bin
+          python3 -Bs tools/check.py layout
+          bash tools/quickstart.sh --work "$RUNNER_TEMP/demo"
+          python3 -m venv --system-site-packages "$RUNNER_TEMP/convert"
+          "$RUNNER_TEMP/convert/bin/python" -Bs -m pip install --only-binary=:all: -r lvi/requirements-lab.txt
+          "$RUNNER_TEMP/convert/bin/python" -Bs lvi/tests/test_lab.py
+
+  localization:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install loop closure test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake libeigen3-dev libsuitesparse-dev python3-yaml python3-numpy python3-scipy python3-opencv
+      - name: Check source, trajectory metrics and loop closure backend
+        run: PATH=/usr/bin:/bin /usr/bin/python3 tools/check.py lvi
+
+  mapping:
+    name: ${{ matrix.part }} mapping
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [online, semantic]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.10"
+      - name: Install verified build and runtime wheels
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r semantic-mapping/requirements/build.txt -r semantic-mapping/requirements/linux-cp310.txt
+          python -m pip check
+      - name: Check online C++ toolchain
+        if: matrix.part == 'online'
+        run: c++ --version
+      - name: Run module tests
+        env:
+          PART: ${{ matrix.part }}
+        run: python tools/check.py "$PART"
+
+  nerf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.10"
+      - name: Install verified scientific wheels and CPU PyTorch
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r semantic-mapping/requirements/linux-cp310.txt
+          python -m pip install --only-binary=:all: --index-url https://download.pytorch.org/whl/cpu -c nerf-mapping/requirements.txt torch
+          python -m pip check
+      - name: Train, evaluate, render and export a synthetic field
+        run: python tools/check.py nerf

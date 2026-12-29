@@ -1,0 +1,40 @@
+LPLI-SLAM Noncommercial Research License 1.0
+SPDX custom identifier: LicenseRef-LPLI-SLAM-Research
+
+Scope
+This grant covers only independent original contributions to this release
+that the LPLI-SLAM rights holders are entitled to license on these terms.
+In particular, it covers the project's independent mapping implementations,
+standalone research algorithms, tools, tests, examples and documentation
+unless a separate license applies. See the component notices below.
+
+Permission
+The rights holders grant you a worldwide, royalty-free, nonexclusive right
+to use, copy, build, run, study and modify the covered material solely for
+noncommercial research, including academic evaluation and reproduction
+of research results. You may publish research findings, and share source
+copies and modifications for that same purpose, provided you retain the
+copyright and license notices, give credit to LPLI-SLAM, identify your
+changes, and pass on these terms for the covered material. Do not imply
+endorsement by the authors or the dataset providers.
+
+Commercial use, including commercial product development, paid services
+and redistribution for commercial advantage, is outside this grant.
+Obtain separate permission from the relevant rights holders for other uses.
+Rights not expressly granted are reserved. These permissions terminate if
+you fail to comply with the conditions above.
+
+Separate terms
+This license does not apply to third-party works, their covered derivatives,
+or any part governed by separate or overriding license terms. It imposes
+no further restrictions on rights granted under the GPL, Apache License,
+MIT, BSD or any other applicable license. Nothing here withdraws permission
+previously granted for earlier copies. Data, models, trademarks and other
+third-party materials are outside this grant.
+
+Disclaimer
+THE COVERED MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, THE RIGHTS HOLDERS
+ARE NOT LIABLE FOR CLAIMS, DAMAGES OR OTHER LIABILITY ARISING FROM
+THE MATERIAL OR ITS USE.

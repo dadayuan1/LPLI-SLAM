@@ -1,0 +1,62 @@
+{
+  "files": {
+    "src/fast_lio/LICENSE": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+    "src/interfaces/LICENSE": "ec514fc0250794391994038f7908c598e1f9e5a9c8b412af71fc08f0af159ffe",
+    "src/livox/LICENSE.txt": "5d965fd1439196751d5ccad8064a51dafdb2d88548174bb5516d393c7a4c0717",
+    "src/orb/LICENSE": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+    "src/orb/Thirdparty/g2o/license-bsd.txt": "968d80fdf6138ea9e3f9713392165ccdf5c5ab58c66c38abae1ef731f7077228",
+    "src/orb/Thirdparty/Sophus/LICENSE.txt": "fb709d95e89b7bff8987ba32050be62eb110edc2727262a85b2726b22d7d1571",
+    "src/guide/elsed/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "sources.lock.json": "a46d152340d11ca41f26f5dd85b9cf45769b08a9ce902c44419e178a9cdfa802",
+    "loop/adapters/ikd/edits.json": "1031c8d64a2f30cfe14c97578e21e79c7f153c7a28ef521fafbb4b7ad9ef223c",
+    "loop/adapters/ikd/sha256.json": "ea90ca15bc83adf4008f574ade5e83ca03e6578c6054ed0f0fd7c95a57423cd7",
+    "loop/adapters/ikd/exact_five.inc": "5109017fb5ccfcb3387f7de671e6222326a0dd0633738779c74f91ffe74bb7c8",
+    "docs/upstream.json": "2c59a8627a9b9202380b6fd9c3127a97c34dd667630a71fb2db1388049ad1977",
+    "LICENSE": "ce588bc7df8eac9b5e56298c78ebdddcc9e00b5d1ab0db39945557702da194fe"
+  },
+  "ros": {
+    "interfaces": [
+      "MIT"
+    ],
+    "livox": [
+      "MIT"
+    ],
+    "fast_lio": [
+      "GPL-2.0-only",
+      "BSD-3-Clause"
+    ]
+  },
+  "origins": {
+    "ikd-Tree": "https://raw.githubusercontent.com/hku-mars/ikd-Tree/b98310623744517400102c2a0badce316cbfbcd3",
+    "ORB_SLAM2": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2",
+    "ORB_SLAM3": "https://raw.githubusercontent.com/UZ-SLAMLab/ORB_SLAM3/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/Thirdparty/DBoW2"
+  },
+  "boost_headers": {
+    "BowVector.h": {
+      "orb2_sha256": "db530bab144c8f3cb2fff2c8684f43a93591346aa08593670f3b5e10c29e51e4",
+      "added_ranges": [
+        [
+          15,
+          18
+        ],
+        [
+          61,
+          68
+        ]
+      ]
+    },
+    "FeatureVector.h": {
+      "orb2_sha256": "f13cc0828b3e8b845464b42e6628d2b75e98facd2084f5faf1cd06c4dfcded53",
+      "added_ranges": [
+        [
+          17,
+          20
+        ],
+        [
+          26,
+          33
+        ]
+      ]
+    }
+  }
+}

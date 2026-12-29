@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>LAB Survey 2 · LPLI-SLAM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 4vw;max-width:1280px;color:#e9eef2;background:#0d141b;font:16px/1.6 system-ui,sans-serif}
+header,nav,footer{display:flex;align-items:center;gap:1em;flex-wrap:wrap;padding:1em 0}
+h1{font-size:1.1rem;line-height:1.2;margin:0;letter-spacing:.03em}
+small{margin-left:auto;color:#a2aeb8;font-variant-numeric:tabular-nums}
+video{display:block;width:100%;max-height:74vh;background:#080e13;aspect-ratio:3/2}
+button{color:inherit;font:inherit;background:none;border:0;cursor:pointer;padding:.4em 0;border-bottom:2px solid transparent}
+button[aria-current=true],button:hover{border-color:#67dbc2}
+time,a{color:#81ddcc}time{font-size:.9em;margin-right:.4em;font-variant-numeric:tabular-nums}
+footer{border-top:1px solid #283844;color:#b0b9c2;font-size:.83rem}
+@media(max-width:600px){nav{display:grid;grid-template-columns:1fr 1fr;gap:.25em;font-size:.87rem}small{margin:0}}
+</style>
+<header><h1>LPLI-SLAM　/　LAB Survey 2</h1><small>1,353 扫　·　加速回放　·　00:25.75</small></header>
+<main>
+<video controls playsinline preload="metadata" poster="lab-survey-2.jpg" src="lab-survey-2.mp4"
+       aria-label="LAB 室内点云地图累积、同视角相机对照与最终轨迹，无音频"></video>
+<nav aria-label="章节">
+<button data-start="0"><time>00:00</time>起点</button>
+<button data-start="10.1"><time>00:10</time>第 684 扫对照</button>
+<button data-start="14.18"><time>00:14</time>全景</button>
+<button data-start="23.5"><time>00:23</time>俯视</button>
+</nav>
+</main>
+<footer><span>蓝色为尚未赋灰度的点。运动段约 7.2 倍速。</span>
+<span>Adapted by LPLI-SLAM from <a href="https://hilti-challenge.com/dataset-2021">Hilti SLAM Challenge 2021</a>,
+Helmberger et al., 2022 · <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a></span>
+<a href="README.md">署名与说明</a><a href="lab-survey-2.mp4" download>下载 MP4</a></footer>
+<script>
+const video=document.querySelector('video'),buttons=[...document.querySelectorAll('button')];
+function mark(){
+ const active=buttons.filter(button=>Number(button.dataset.start)<=video.currentTime).pop();
+ for(const b of buttons)b.setAttribute('aria-current',String(b===active));
+}
+for(const b of buttons)b.onclick=()=>{video.currentTime=Number(b.dataset.start);video.play().catch(mark)};
+video.addEventListener('timeupdate',mark);mark();
+</script>
+</html>

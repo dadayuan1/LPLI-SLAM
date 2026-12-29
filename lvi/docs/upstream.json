@@ -1,0 +1,1760 @@
+{
+  "projects": {
+    "ORB_SLAM3": "https://github.com/UZ-SLAMLab/ORB_SLAM3/tree/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4",
+    "FAST_LIO_ROS2": "https://github.com/Ericsii/FAST_LIO_ROS2/tree/2fffc570a25d0df172720bac034fbdb6a13d2162",
+    "ELSED": "https://github.com/iago-suarez/ELSED/tree/1878213b2f5f06a9261d8b1838f53d48e5fd128d",
+    "livox_ros_driver2": "https://github.com/Livox-SDK/livox_ros_driver2/tree/4a1def929e5b59c7a8122d19fce6efba581ce9f7"
+  },
+  "files": {
+    "src/orb/LICENSE": {
+      "project": "ORB_SLAM3",
+      "path": "LICENSE",
+      "upstream": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "local": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/LICENSE.txt": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/LICENSE.txt",
+      "upstream": "fb709d95e89b7bff8987ba32050be62eb110edc2727262a85b2726b22d7d1571",
+      "local": "fb709d95e89b7bff8987ba32050be62eb110edc2727262a85b2726b22d7d1571",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/average.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/average.hpp",
+      "upstream": "9a4e80395f2bfdd5ac4d1c7bb92b01aab88ceaabae31b70cf30203ab2b0d7ebf",
+      "local": "9a4e80395f2bfdd5ac4d1c7bb92b01aab88ceaabae31b70cf30203ab2b0d7ebf",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/common.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/common.hpp",
+      "upstream": "f618d9abd4ec40c838e1839e9099f4640881e17d51e6257facee3a92a836f972",
+      "local": "f618d9abd4ec40c838e1839e9099f4640881e17d51e6257facee3a92a836f972",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/example_ensure_handler.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/example_ensure_handler.cpp",
+      "upstream": "797e0bc38a2c7e5e1908f7d8e9a1ab08e0f76bb92d4c2649902abeedcad6884e",
+      "local": "797e0bc38a2c7e5e1908f7d8e9a1ab08e0f76bb92d4c2649902abeedcad6884e",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/formatstring.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/formatstring.hpp",
+      "upstream": "1ece8b982ca5073f875eb285f10a563e85fb16d4f0a3cdbce7148fde6f9f3a24",
+      "local": "1ece8b982ca5073f875eb285f10a563e85fb16d4f0a3cdbce7148fde6f9f3a24",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/geometry.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/geometry.hpp",
+      "upstream": "c7800bd3a6ecb41c5025559f29c66140c86b3aae78e6e7ed104ba655e7e6641e",
+      "local": "c7800bd3a6ecb41c5025559f29c66140c86b3aae78e6e7ed104ba655e7e6641e",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/interpolate.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/interpolate.hpp",
+      "upstream": "44a60c9348a3acacb5b7bd59f89af6c2104526cf0edba44db9ab54ae134e3dc5",
+      "local": "44a60c9348a3acacb5b7bd59f89af6c2104526cf0edba44db9ab54ae134e3dc5",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/interpolate_details.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/interpolate_details.hpp",
+      "upstream": "11d6f59f8077938ed72e3d57c85c1de706364d9c35dbd89c77da59c5489a88aa",
+      "local": "11d6f59f8077938ed72e3d57c85c1de706364d9c35dbd89c77da59c5489a88aa",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/num_diff.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/num_diff.hpp",
+      "upstream": "42a156fc94a07eb13eb8c55a463cb1e36e8cb15ce15e5c6605b3e28d040d445c",
+      "local": "42a156fc94a07eb13eb8c55a463cb1e36e8cb15ce15e5c6605b3e28d040d445c",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/rotation_matrix.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/rotation_matrix.hpp",
+      "upstream": "c840407beff404029d01f2bb6b0d913dfa8ed3cfbcc6d0bbc012ff4cd8b68db6",
+      "local": "c840407beff404029d01f2bb6b0d913dfa8ed3cfbcc6d0bbc012ff4cd8b68db6",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/rxso2.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/rxso2.hpp",
+      "upstream": "1aec177a97a85d1c38696aae39371354b5a9e519afc57f25c12528bc766a60ad",
+      "local": "1aec177a97a85d1c38696aae39371354b5a9e519afc57f25c12528bc766a60ad",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/rxso3.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/rxso3.hpp",
+      "upstream": "a2a45f86581d2fc5d3e3a350c8e8a27fa0f6cfb52f0b7b037db0bf254391d98f",
+      "local": "a2a45f86581d2fc5d3e3a350c8e8a27fa0f6cfb52f0b7b037db0bf254391d98f",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/se2.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/se2.hpp",
+      "upstream": "57bd2f3de084348846a244b5b73fb7cc1a7eb4a34840c8d4c23c5cb139253fb2",
+      "local": "57bd2f3de084348846a244b5b73fb7cc1a7eb4a34840c8d4c23c5cb139253fb2",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/se3.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/se3.hpp",
+      "upstream": "4b807c9f42a846c28cfdab74d31812c5ebda69ccb127ed0d219ad3da7051c62d",
+      "local": "4b807c9f42a846c28cfdab74d31812c5ebda69ccb127ed0d219ad3da7051c62d",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/sim2.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/sim2.hpp",
+      "upstream": "d7e096d42f0e8b3614cf4022974fd9e5e1fcde877ab610fb0d3fe2437e7bc040",
+      "local": "d7e096d42f0e8b3614cf4022974fd9e5e1fcde877ab610fb0d3fe2437e7bc040",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/sim3.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/sim3.hpp",
+      "upstream": "6f1717a61517f17c20a12b17598d963831e1baa31e73320457cadaf38ef22fd7",
+      "local": "6f1717a61517f17c20a12b17598d963831e1baa31e73320457cadaf38ef22fd7",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/sim_details.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/sim_details.hpp",
+      "upstream": "63be0e4f3673599d17629e76792ca55d822496656467b548bd24b59067e2fab7",
+      "local": "63be0e4f3673599d17629e76792ca55d822496656467b548bd24b59067e2fab7",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/so2.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/so2.hpp",
+      "upstream": "1a22dd4536ab07f11ad8cd76791b96be67635e6dd1459e2f45887690588d6ca5",
+      "local": "1a22dd4536ab07f11ad8cd76791b96be67635e6dd1459e2f45887690588d6ca5",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/so3.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/so3.hpp",
+      "upstream": "38a295ce4267cabc27766c8d632a06dabc9cfeff142ea193b399b74f50312889",
+      "local": "38a295ce4267cabc27766c8d632a06dabc9cfeff142ea193b399b74f50312889",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/test_macros.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/test_macros.hpp",
+      "upstream": "48cf13008209e24c3c338f574de8af5aa20040384e00d06cd4fbcbe8534a8d33",
+      "local": "48cf13008209e24c3c338f574de8af5aa20040384e00d06cd4fbcbe8534a8d33",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/types.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/types.hpp",
+      "upstream": "0f0ca642f545283707d240c2c4391e2484520f52506081385d6d20e832cc965b",
+      "local": "0f0ca642f545283707d240c2c4391e2484520f52506081385d6d20e832cc965b",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/Sophus/sophus/velocities.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/Sophus/sophus/velocities.hpp",
+      "upstream": "bb7fa298e1f9f3267dd88b9bb1172d0288411b496a36b1a0b6f1eac5fd32bfcb",
+      "local": "bb7fa298e1f9f3267dd88b9bb1172d0288411b496a36b1a0b6f1eac5fd32bfcb",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/README.txt": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/README.txt",
+      "upstream": "234a825b5092cf414f86abdd69ffbcbb75f8101f6e16a5e50249fc9543153a54",
+      "local": "234a825b5092cf414f86abdd69ffbcbb75f8101f6e16a5e50249fc9543153a54",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_binary_edge.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_binary_edge.h",
+      "upstream": "1e396458fb92548a7079d56e6179dc86fd19748541161c198b280016f68b9f37",
+      "local": "1e396458fb92548a7079d56e6179dc86fd19748541161c198b280016f68b9f37",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_binary_edge.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_binary_edge.hpp",
+      "upstream": "9655a57a1fe518bb372fb5265acea03543dc0707697aac9c77feef6c59c0856c",
+      "local": "9655a57a1fe518bb372fb5265acea03543dc0707697aac9c77feef6c59c0856c",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_edge.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_edge.h",
+      "upstream": "683ccd95dc78be9db39fd1b277ef22bf7e8d3cd4792e3acdf9d813896a5e40e2",
+      "local": "683ccd95dc78be9db39fd1b277ef22bf7e8d3cd4792e3acdf9d813896a5e40e2",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_multi_edge.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_multi_edge.h",
+      "upstream": "c42d03957ec4ec139b34eab278df6557d422393644d293e6f25df1452c35d299",
+      "local": "c42d03957ec4ec139b34eab278df6557d422393644d293e6f25df1452c35d299",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_multi_edge.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_multi_edge.hpp",
+      "upstream": "9aac7a9195d5ee6cac3124bad9a115def5fa00e86e82d6b7e513f28aeddacbe2",
+      "local": "9aac7a9195d5ee6cac3124bad9a115def5fa00e86e82d6b7e513f28aeddacbe2",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_unary_edge.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_unary_edge.h",
+      "upstream": "5d5fb8a7faa5ecb26a9ca90d5a8280643d55c15c2808061afed39fa5721a26d2",
+      "local": "5d5fb8a7faa5ecb26a9ca90d5a8280643d55c15c2808061afed39fa5721a26d2",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_unary_edge.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_unary_edge.hpp",
+      "upstream": "dd727ec8e2c191710d2cc862f5796bd0a2aa407daa8bcd11ea18419b8ea7a795",
+      "local": "dd727ec8e2c191710d2cc862f5796bd0a2aa407daa8bcd11ea18419b8ea7a795",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_vertex.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_vertex.h",
+      "upstream": "f956ec6d86e3e4b43228ab7bc57810b41cb82062e7b46541399159706e99a97b",
+      "local": "f956ec6d86e3e4b43228ab7bc57810b41cb82062e7b46541399159706e99a97b",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/base_vertex.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/base_vertex.hpp",
+      "upstream": "05fcda66893af6ca2310ab5c5ca69548ca96c588abcfe44c7d04bce07b79404a",
+      "local": "05fcda66893af6ca2310ab5c5ca69548ca96c588abcfe44c7d04bce07b79404a",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/batch_stats.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/batch_stats.cpp",
+      "upstream": "556cc47ab9edf677b55b330625988454c058f59a67d2fc4c011f3f605410ddef",
+      "local": "556cc47ab9edf677b55b330625988454c058f59a67d2fc4c011f3f605410ddef",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/batch_stats.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/batch_stats.h",
+      "upstream": "cc678452dd908098433152149dcafe3eba1c62c4d98338d1daa7ab248900d416",
+      "local": "cc678452dd908098433152149dcafe3eba1c62c4d98338d1daa7ab248900d416",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/block_solver.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/block_solver.h",
+      "upstream": "f5770bc30601b5a4edf9c1fa7024bad0dfa18a64a4d8f35c254615e6369b75f6",
+      "local": "f5770bc30601b5a4edf9c1fa7024bad0dfa18a64a4d8f35c254615e6369b75f6",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/block_solver.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/block_solver.hpp",
+      "upstream": "4bd95bc0ba4d03881e0d0537be9dc68e3b2648e69824c0e250fb92eecf2b996e",
+      "local": "4bd95bc0ba4d03881e0d0537be9dc68e3b2648e69824c0e250fb92eecf2b996e",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/cache.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/cache.cpp",
+      "upstream": "c463c19d3bfe5f333be2a4d62ccee87145efdca2dc2def774958c7b13bb4ac2f",
+      "local": "c463c19d3bfe5f333be2a4d62ccee87145efdca2dc2def774958c7b13bb4ac2f",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/cache.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/cache.h",
+      "upstream": "2c5a42aff3b539ecb351173e2ca42e718531aedb5b623717ecd60ed57b00da32",
+      "local": "2c5a42aff3b539ecb351173e2ca42e718531aedb5b623717ecd60ed57b00da32",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/creators.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/creators.h",
+      "upstream": "2fb284d0e94250e00ba55e8011b917612172c6d1584b4689ff4f4eabe932e6f1",
+      "local": "2fb284d0e94250e00ba55e8011b917612172c6d1584b4689ff4f4eabe932e6f1",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/eigen_types.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/eigen_types.h",
+      "upstream": "b5ae33ea20d5ddd9620c17d7d4269c505f0a17c444c530cb516a9b07e2196011",
+      "local": "b5ae33ea20d5ddd9620c17d7d4269c505f0a17c444c530cb516a9b07e2196011",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/estimate_propagator.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/estimate_propagator.cpp",
+      "upstream": "6ec88190e3430acbdb52a0e4c7bc91bfcda3b6af7fdc6f2522a3559b0502d4e6",
+      "local": "6ec88190e3430acbdb52a0e4c7bc91bfcda3b6af7fdc6f2522a3559b0502d4e6",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/estimate_propagator.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/estimate_propagator.h",
+      "upstream": "a1d536ea84b1e0173ea7f00e54eea336581e2f303987485410c54d3d45aed682",
+      "local": "a1d536ea84b1e0173ea7f00e54eea336581e2f303987485410c54d3d45aed682",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/factory.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/factory.cpp",
+      "upstream": "802f88f0ef981ef4c4c0f1f3f900d956cc72e5751db9738f4257c51dd59bf79c",
+      "local": "802f88f0ef981ef4c4c0f1f3f900d956cc72e5751db9738f4257c51dd59bf79c",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/factory.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/factory.h",
+      "upstream": "63d33b8d51720936382294cdc721efe6bfc22d2f67264996a00ae62e6fccb785",
+      "local": "63d33b8d51720936382294cdc721efe6bfc22d2f67264996a00ae62e6fccb785",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/hyper_dijkstra.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/hyper_dijkstra.cpp",
+      "upstream": "f686f06917538fe887dc6136d05fcfb4f04623076cddf583202b9b346b6cad64",
+      "local": "f686f06917538fe887dc6136d05fcfb4f04623076cddf583202b9b346b6cad64",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/hyper_dijkstra.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/hyper_dijkstra.h",
+      "upstream": "004c7f33786a8848781f3d9fafd0d13640969877269730f10aea16ac36553521",
+      "local": "004c7f33786a8848781f3d9fafd0d13640969877269730f10aea16ac36553521",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/hyper_graph.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/hyper_graph.cpp",
+      "upstream": "4533fad0ebc49ab52931c16335c50e6986cbf1e21e125f2dd9ab78c7653b022b",
+      "local": "4533fad0ebc49ab52931c16335c50e6986cbf1e21e125f2dd9ab78c7653b022b",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/hyper_graph.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/hyper_graph.h",
+      "upstream": "398f0a3dbb5859c81c34780c4b21c7f103b50bc1ba8e48f4d1c561c882855e03",
+      "local": "398f0a3dbb5859c81c34780c4b21c7f103b50bc1ba8e48f4d1c561c882855e03",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/hyper_graph_action.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/hyper_graph_action.cpp",
+      "upstream": "f706feea6e771bf6e5e4edb5cb22c8719ef3d10ccaac74b77096ae2e676ab16a",
+      "local": "f706feea6e771bf6e5e4edb5cb22c8719ef3d10ccaac74b77096ae2e676ab16a",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/hyper_graph_action.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/hyper_graph_action.h",
+      "upstream": "40ffdc043c30ad83533cb21ee5549ff88e07b216e73a920fb90501649cdf73fa",
+      "local": "40ffdc043c30ad83533cb21ee5549ff88e07b216e73a920fb90501649cdf73fa",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/jacobian_workspace.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/jacobian_workspace.cpp",
+      "upstream": "45098fc5d4178239f2d77c2d341b0d6ba981c3e6bc53cbc0da041ddc9723c8a8",
+      "local": "45098fc5d4178239f2d77c2d341b0d6ba981c3e6bc53cbc0da041ddc9723c8a8",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/jacobian_workspace.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/jacobian_workspace.h",
+      "upstream": "e93cd1b3caa1f4770ddd0df03ca25a490f46132f2a67d365120d996f230c1c49",
+      "local": "e93cd1b3caa1f4770ddd0df03ca25a490f46132f2a67d365120d996f230c1c49",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/linear_solver.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/linear_solver.h",
+      "upstream": "6d5e3b3b2d82b4b5179295dc8be790ad59c41227b0437813020ccdc87569d7f3",
+      "local": "6d5e3b3b2d82b4b5179295dc8be790ad59c41227b0437813020ccdc87569d7f3",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.cpp",
+      "upstream": "dabb811cc88f99f2b15abc04649e1b2deff36bf910a49b53fe5ce6d4c5646fe6",
+      "local": "dabb811cc88f99f2b15abc04649e1b2deff36bf910a49b53fe5ce6d4c5646fe6",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/marginal_covariance_cholesky.h",
+      "upstream": "05bf4d1d60e98e565713681f8fa229f47af0810745ba662f6a2d542e92bb1067",
+      "local": "05bf4d1d60e98e565713681f8fa229f47af0810745ba662f6a2d542e92bb1067",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/matrix_operations.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/matrix_operations.h",
+      "upstream": "825b2138fd65694e06db91f55715e61f1be6b05f96cb92ff796ad0c3cec8fa45",
+      "local": "825b2138fd65694e06db91f55715e61f1be6b05f96cb92ff796ad0c3cec8fa45",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/matrix_structure.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/matrix_structure.cpp",
+      "upstream": "b1afe72b3af1ceecc133465b5f663a0332ce86db8d177b24627612496ea62aeb",
+      "local": "b1afe72b3af1ceecc133465b5f663a0332ce86db8d177b24627612496ea62aeb",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/matrix_structure.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/matrix_structure.h",
+      "upstream": "1d508f74a94466af8e0f6f76bd7b44181df61112f0de37fc645d76fb84dd804f",
+      "local": "1d508f74a94466af8e0f6f76bd7b44181df61112f0de37fc645d76fb84dd804f",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/openmp_mutex.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/openmp_mutex.h",
+      "upstream": "2b760a5d810c49acf4b9fe02cd2aaaafb61c7966f7b83298438fbba24c5bb2fb",
+      "local": "2b760a5d810c49acf4b9fe02cd2aaaafb61c7966f7b83298438fbba24c5bb2fb",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimizable_graph.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimizable_graph.cpp",
+      "upstream": "442c933629684f835af8e8c2b8411a7f6ab056fa3b15619c5508e1753abc2f86",
+      "local": "442c933629684f835af8e8c2b8411a7f6ab056fa3b15619c5508e1753abc2f86",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimizable_graph.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimizable_graph.h",
+      "upstream": "fcb528ed12c302e4e547829a70905b4445523c4a4e1ad77e8a470a1f74af40a6",
+      "local": "fcb528ed12c302e4e547829a70905b4445523c4a4e1ad77e8a470a1f74af40a6",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm.cpp",
+      "upstream": "04734f6c92c324e4df59229dbe59973fdc8f9c8deea3492b8cf064858334958a",
+      "local": "04734f6c92c324e4df59229dbe59973fdc8f9c8deea3492b8cf064858334958a",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm.h",
+      "upstream": "8efd28639e17cbb106f282e7487bec28d21a3bc1e03ceae39f49e5b76ad226dd",
+      "local": "8efd28639e17cbb106f282e7487bec28d21a3bc1e03ceae39f49e5b76ad226dd",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_dogleg.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_dogleg.cpp",
+      "upstream": "1c43941163594d377676a84824299e445151d53b01b5bef20fe19ad811e897ef",
+      "local": "1c43941163594d377676a84824299e445151d53b01b5bef20fe19ad811e897ef",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_dogleg.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_dogleg.h",
+      "upstream": "7e53808c560e0a09705bdbe50c665ee77716d22cbcc93356049a945561b67b3c",
+      "local": "7e53808c560e0a09705bdbe50c665ee77716d22cbcc93356049a945561b67b3c",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_factory.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_factory.cpp",
+      "upstream": "4719602c2fcaa107888694aff57fe4e5777e3ddcf642adceb7a9bda23bffb50f",
+      "local": "4719602c2fcaa107888694aff57fe4e5777e3ddcf642adceb7a9bda23bffb50f",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_factory.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_factory.h",
+      "upstream": "45fb0b89dd4c8379bdc47157188d724749828453cb1de3238762d64e00ed2011",
+      "local": "45fb0b89dd4c8379bdc47157188d724749828453cb1de3238762d64e00ed2011",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_gauss_newton.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_gauss_newton.cpp",
+      "upstream": "059bda2ad528c579c5ccbcb6263ebcb05c61be5cd9c9a9ed300c83657aa634c1",
+      "local": "059bda2ad528c579c5ccbcb6263ebcb05c61be5cd9c9a9ed300c83657aa634c1",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_gauss_newton.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_gauss_newton.h",
+      "upstream": "1a2227179e9aeeed0e66aa8c054219b6da1999e6322d8666811afa7e467efa47",
+      "local": "1a2227179e9aeeed0e66aa8c054219b6da1999e6322d8666811afa7e467efa47",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_levenberg.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_levenberg.cpp",
+      "upstream": "dcb7768aa5c442c9092c431725d4d5f57089097490740ae3cd570e9976ebaf0e",
+      "local": "dcb7768aa5c442c9092c431725d4d5f57089097490740ae3cd570e9976ebaf0e",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_levenberg.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_levenberg.h",
+      "upstream": "fd562b60554a23e4167fc43c9ec1b42942881b88f7f12facbd3051f61f46d8f2",
+      "local": "fd562b60554a23e4167fc43c9ec1b42942881b88f7f12facbd3051f61f46d8f2",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_property.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_property.h",
+      "upstream": "af0f92b8fa924aa6a675d0550ead9bde0de0ef92e1f860fe78d017995f8485d7",
+      "local": "af0f92b8fa924aa6a675d0550ead9bde0de0ef92e1f860fe78d017995f8485d7",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_with_hessian.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_with_hessian.cpp",
+      "upstream": "9d4403bc65ac6e00cb74289c7469815f34576a1d95d5e4963bb9a9389f48aa02",
+      "local": "9d4403bc65ac6e00cb74289c7469815f34576a1d95d5e4963bb9a9389f48aa02",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/optimization_algorithm_with_hessian.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/optimization_algorithm_with_hessian.h",
+      "upstream": "59d0c50f6fc1773ad2c42c17d91fc64bcbc4aca9694e0e25839daf52dadc594a",
+      "local": "59d0c50f6fc1773ad2c42c17d91fc64bcbc4aca9694e0e25839daf52dadc594a",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/parameter.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/parameter.cpp",
+      "upstream": "adf882c9790e3bf00d6e7ceea58903f8a23fc76865b6f2fefe31fd4ff146e6b6",
+      "local": "adf882c9790e3bf00d6e7ceea58903f8a23fc76865b6f2fefe31fd4ff146e6b6",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/parameter.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/parameter.h",
+      "upstream": "3c6888ca867e952606973aad108e96bd4e2146748d6ae9ba368ac6368a92d49c",
+      "local": "3c6888ca867e952606973aad108e96bd4e2146748d6ae9ba368ac6368a92d49c",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/parameter_container.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/parameter_container.cpp",
+      "upstream": "119e78e3f46de632d0f7b2cde59e4777770456c2e8cb4f00eca47d5ae4fafba4",
+      "local": "119e78e3f46de632d0f7b2cde59e4777770456c2e8cb4f00eca47d5ae4fafba4",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/parameter_container.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/parameter_container.h",
+      "upstream": "fd8240eeb49957aff6036c41c38423ff4327d45c8cafb167159a3b5ef3de7015",
+      "local": "fd8240eeb49957aff6036c41c38423ff4327d45c8cafb167159a3b5ef3de7015",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/robust_kernel.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/robust_kernel.cpp",
+      "upstream": "42e2bef2c0e1b65c4d5936937fe76dc5a2695053a288c14bae9173a2f2ec5c9e",
+      "local": "42e2bef2c0e1b65c4d5936937fe76dc5a2695053a288c14bae9173a2f2ec5c9e",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/robust_kernel.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/robust_kernel.h",
+      "upstream": "dffa24dd6025ad18096094f3e7819d11b9e4f185ae61e6cfc8d64b3fea67437f",
+      "local": "dffa24dd6025ad18096094f3e7819d11b9e4f185ae61e6cfc8d64b3fea67437f",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/robust_kernel_factory.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/robust_kernel_factory.cpp",
+      "upstream": "bbf2aff4980c691dfb8c3135f2602c073093d461160405557f719c498f982ab8",
+      "local": "bbf2aff4980c691dfb8c3135f2602c073093d461160405557f719c498f982ab8",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/robust_kernel_factory.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/robust_kernel_factory.h",
+      "upstream": "8e74c6e53284ff217668eb72cf55d89a63c4506ca5fa12415ff41fe1e1364afc",
+      "local": "8e74c6e53284ff217668eb72cf55d89a63c4506ca5fa12415ff41fe1e1364afc",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/robust_kernel_impl.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/robust_kernel_impl.cpp",
+      "upstream": "1efeeaac21f96127bb839a9ae6bfab880e7b0c00b45ae82b8f149cfcb9942778",
+      "local": "1efeeaac21f96127bb839a9ae6bfab880e7b0c00b45ae82b8f149cfcb9942778",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/robust_kernel_impl.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/robust_kernel_impl.h",
+      "upstream": "6be2f1d8eafe2d930f8ef351a111840f931cc8c0369a2fae0eb93e0b34c1ed6f",
+      "local": "6be2f1d8eafe2d930f8ef351a111840f931cc8c0369a2fae0eb93e0b34c1ed6f",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/solver.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/solver.cpp",
+      "upstream": "d9b969dfc280f5ef4cc882304213b64b004ad70669824d582edcbe0da3cf67dd",
+      "local": "d9b969dfc280f5ef4cc882304213b64b004ad70669824d582edcbe0da3cf67dd",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/solver.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/solver.h",
+      "upstream": "8a3d8433ddfca1f5852969cf90e03c7fa42148dcd1866f874ec4ffcf3c5e8cd8",
+      "local": "8a3d8433ddfca1f5852969cf90e03c7fa42148dcd1866f874ec4ffcf3c5e8cd8",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/sparse_block_matrix.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/sparse_block_matrix.h",
+      "upstream": "fe37f3a604dd8851aa709291d00ce4db0d9a914d149e1fd8f6afc38549967ec9",
+      "local": "fe37f3a604dd8851aa709291d00ce4db0d9a914d149e1fd8f6afc38549967ec9",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/sparse_block_matrix.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/sparse_block_matrix.hpp",
+      "upstream": "2de7df4ff7f1b4eef1cdaa929c4f5cf6ef3bdb26fc4c2ef4c890ad8ce22ea1b4",
+      "local": "2de7df4ff7f1b4eef1cdaa929c4f5cf6ef3bdb26fc4c2ef4c890ad8ce22ea1b4",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/sparse_block_matrix_ccs.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/sparse_block_matrix_ccs.h",
+      "upstream": "5eb5feb615eaa0d31b6f945a5e5a9ef948ab1502d425187faa021ed9d3fb51cf",
+      "local": "5eb5feb615eaa0d31b6f945a5e5a9ef948ab1502d425187faa021ed9d3fb51cf",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/sparse_block_matrix_diagonal.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/sparse_block_matrix_diagonal.h",
+      "upstream": "e31698bb9856b178446f4d6bab58ab4b2df39224f0fa17b626214ada0c983018",
+      "local": "e31698bb9856b178446f4d6bab58ab4b2df39224f0fa17b626214ada0c983018",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/sparse_block_matrix_test.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/sparse_block_matrix_test.cpp",
+      "upstream": "e5d24d09037ef7618719f09d2241469b293f36362d09e4409dacfb3815354761",
+      "local": "e5d24d09037ef7618719f09d2241469b293f36362d09e4409dacfb3815354761",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/sparse_optimizer.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/sparse_optimizer.cpp",
+      "upstream": "7426fbe2f617654ff31acb52c3bd8a3bb0532cb89c71f58318bdd1d5b9c0125d",
+      "local": "7426fbe2f617654ff31acb52c3bd8a3bb0532cb89c71f58318bdd1d5b9c0125d",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/core/sparse_optimizer.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/core/sparse_optimizer.h",
+      "upstream": "2d2b79e84c60f1478c8d4bcc40cab77cb9a7a51dd3da4fff4e9df72cd24a47a4",
+      "local": "2d2b79e84c60f1478c8d4bcc40cab77cb9a7a51dd3da4fff4e9df72cd24a47a4",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/solvers/linear_solver_dense.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/solvers/linear_solver_dense.h",
+      "upstream": "3f7d758f6bc04c743301bc2c8cdefaa467b321a7bf89f3699f3804c2beb0f7d0",
+      "local": "3f7d758f6bc04c743301bc2c8cdefaa467b321a7bf89f3699f3804c2beb0f7d0",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/solvers/linear_solver_eigen.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/solvers/linear_solver_eigen.h",
+      "upstream": "a8248f48bf71dbf6f0148db6d959239417eea270e285f88a9bff8a8ada56ef62",
+      "local": "a8248f48bf71dbf6f0148db6d959239417eea270e285f88a9bff8a8ada56ef62",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/color_macros.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/color_macros.h",
+      "upstream": "5e253c4401ed28fe6fcad7ed5bc17d9b7d5c93c685adbd2e4f13cfed6596b44f",
+      "local": "5e253c4401ed28fe6fcad7ed5bc17d9b7d5c93c685adbd2e4f13cfed6596b44f",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/macros.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/macros.h",
+      "upstream": "9d11bfd7cb5966164ecf0eab28da90c387d71a406257bc7213859dd3a0fbbc42",
+      "local": "9d11bfd7cb5966164ecf0eab28da90c387d71a406257bc7213859dd3a0fbbc42",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/misc.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/misc.h",
+      "upstream": "3dec7ae114c44b399adf0b892ece97923ddef1a3ab410287e80b25ef8c264e2e",
+      "local": "3dec7ae114c44b399adf0b892ece97923ddef1a3ab410287e80b25ef8c264e2e",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/os_specific.c": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/os_specific.c",
+      "upstream": "adf3d31295b89b071a50754f08061bdd0d27e172861576e93481eaee3ad28b57",
+      "local": "adf3d31295b89b071a50754f08061bdd0d27e172861576e93481eaee3ad28b57",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/os_specific.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/os_specific.h",
+      "upstream": "7e0142edaee894fdf1e256babe975b0deed30ff7caec45d6fabcdb2fc5260796",
+      "local": "7e0142edaee894fdf1e256babe975b0deed30ff7caec45d6fabcdb2fc5260796",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/property.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/property.cpp",
+      "upstream": "2b069a8987aaaad8342cfa54e3d35e9872683d36209abff603f8ddfff15392ea",
+      "local": "2b069a8987aaaad8342cfa54e3d35e9872683d36209abff603f8ddfff15392ea",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/property.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/property.h",
+      "upstream": "52ad769e4f3d1e5a61512013e4f8a057f7990913daae79ede5707806e1a0d557",
+      "local": "52ad769e4f3d1e5a61512013e4f8a057f7990913daae79ede5707806e1a0d557",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/string_tools.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/string_tools.cpp",
+      "upstream": "5cb86840aee0a6bcadcd1187c9813b73c699bc9b17b6188b30e7b96b4aca263d",
+      "local": "5cb86840aee0a6bcadcd1187c9813b73c699bc9b17b6188b30e7b96b4aca263d",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/string_tools.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/string_tools.h",
+      "upstream": "3d36e6b6132d1ef686a212d7784727aafc377b607b1f311af70d661d93c76493",
+      "local": "3d36e6b6132d1ef686a212d7784727aafc377b607b1f311af70d661d93c76493",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/timeutil.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/timeutil.cpp",
+      "upstream": "aaf8fd31707af6089766065be1824c6b3be79c3f21b41ff33e25d65d4c7cce34",
+      "local": "aaf8fd31707af6089766065be1824c6b3be79c3f21b41ff33e25d65d4c7cce34",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/stuff/timeutil.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/stuff/timeutil.h",
+      "upstream": "4f540b5adcca2bc54ffbf2ab8fe575cde9dd8016742ecc2028e233290b186a38",
+      "local": "4f540b5adcca2bc54ffbf2ab8fe575cde9dd8016742ecc2028e233290b186a38",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/se3_ops.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/se3_ops.h",
+      "upstream": "74d316a87d2da4174264d6a871e2622e9381d4cad9651ec5210afacf390d7014",
+      "local": "74d316a87d2da4174264d6a871e2622e9381d4cad9651ec5210afacf390d7014",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/se3_ops.hpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/se3_ops.hpp",
+      "upstream": "227eaaa4e3a959b285f0bf62cdb9debecdf93e0cf80e44c9bc9fbcf9aed171e6",
+      "local": "227eaaa4e3a959b285f0bf62cdb9debecdf93e0cf80e44c9bc9fbcf9aed171e6",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/se3mat.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/se3mat.cpp",
+      "upstream": "c80676a6c255b5d44e1e90691d8c507d1c1306cd67be02c6c48db11258d5e1fd",
+      "local": "c80676a6c255b5d44e1e90691d8c507d1c1306cd67be02c6c48db11258d5e1fd",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/se3mat.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/se3mat.h",
+      "upstream": "e6735e258b6d75587a34839c2dfeff4d1cf24056088eb606c466ed93a1c5df4a",
+      "local": "e6735e258b6d75587a34839c2dfeff4d1cf24056088eb606c466ed93a1c5df4a",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/se3quat.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/se3quat.h",
+      "upstream": "13482d9d406651871f732d19cb483944f03b98967442a840e885d46b6bb5694b",
+      "local": "13482d9d406651871f732d19cb483944f03b98967442a840e885d46b6bb5694b",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/sim3.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/sim3.h",
+      "upstream": "e6819adfba5e6323d4c101ebd413764f6bb49b46d2902f75f322a4760c5b2d39",
+      "local": "e6819adfba5e6323d4c101ebd413764f6bb49b46d2902f75f322a4760c5b2d39",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/types_sba.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/types_sba.cpp",
+      "upstream": "39c3f848a148756dd4ac764a2a3192c259445e941d9af073910a9f758718b627",
+      "local": "39c3f848a148756dd4ac764a2a3192c259445e941d9af073910a9f758718b627",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/types_sba.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/types_sba.h",
+      "upstream": "7cb71356eafa4a7b14f641a903763b60968da4a334080832f2aa1efb491e3646",
+      "local": "7cb71356eafa4a7b14f641a903763b60968da4a334080832f2aa1efb491e3646",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/types_seven_dof_expmap.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/types_seven_dof_expmap.cpp",
+      "upstream": "731d1e5ee02e70970dfe6829a419e33c3375cdafbc160c40dde32e1801111fdf",
+      "local": "731d1e5ee02e70970dfe6829a419e33c3375cdafbc160c40dde32e1801111fdf",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/types_seven_dof_expmap.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/types_seven_dof_expmap.h",
+      "upstream": "2f055ae0c5e3502a67f8eca70561db78d825600b56963235a8cb270ceebb858d",
+      "local": "2f055ae0c5e3502a67f8eca70561db78d825600b56963235a8cb270ceebb858d",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/types_six_dof_expmap.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/types_six_dof_expmap.cpp",
+      "upstream": "4a8d225b5bbfecbeda90fb4990fb8f777c69813ec293ee9b06b8685773ff1653",
+      "local": "4a8d225b5bbfecbeda90fb4990fb8f777c69813ec293ee9b06b8685773ff1653",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/g2o/types/types_six_dof_expmap.h": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/g2o/types/types_six_dof_expmap.h",
+      "upstream": "244a22fcba8882a64869760e0658262328d8b91ecf421e3aeeb012b2310cbf3d",
+      "local": "244a22fcba8882a64869760e0658262328d8b91ecf421e3aeeb012b2310cbf3d",
+      "status": "identical"
+    },
+    "src/orb/Thirdparty/g2o/license-bsd.txt": {
+      "project": "ORB_SLAM3",
+      "path": "Thirdparty/g2o/license-bsd.txt",
+      "upstream": "968d80fdf6138ea9e3f9713392165ccdf5c5ab58c66c38abae1ef731f7077228",
+      "local": "968d80fdf6138ea9e3f9713392165ccdf5c5ab58c66c38abae1ef731f7077228",
+      "status": "identical"
+    },
+    "src/orb/include/Atlas.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Atlas.h",
+      "upstream": "16a90abe764df6931f67bda5ad834c0f5286b6ebac271d45a3642ce05855991a",
+      "local": "340056a902e52248b334d235441e9e5fe3faabdb503f793a62ce1a33d106b11f",
+      "status": "modified"
+    },
+    "src/orb/include/CameraModels/GeometricCamera.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/CameraModels/GeometricCamera.h",
+      "upstream": "0d19c3f1299fc162959a720a24da1f97b7c110ed687e6237c2e5c070070d7d89",
+      "local": "0d19c3f1299fc162959a720a24da1f97b7c110ed687e6237c2e5c070070d7d89",
+      "status": "identical"
+    },
+    "src/orb/include/CameraModels/KannalaBrandt8.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/CameraModels/KannalaBrandt8.h",
+      "upstream": "99429f3cd47fcff65052edb2d925e8a36b4e53d0920f9d73aefdbb9868ce0b23",
+      "local": "99429f3cd47fcff65052edb2d925e8a36b4e53d0920f9d73aefdbb9868ce0b23",
+      "status": "identical"
+    },
+    "src/orb/include/CameraModels/Pinhole.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/CameraModels/Pinhole.h",
+      "upstream": "7bc668d63e6cffe5648aba67251ccb37d0145f01683142c396ab4e5bb766e2c3",
+      "local": "7bc668d63e6cffe5648aba67251ccb37d0145f01683142c396ab4e5bb766e2c3",
+      "status": "identical"
+    },
+    "src/orb/include/Config.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Config.h",
+      "upstream": "ff2dd06bbe3ae3f8ae2a2a14f6f5bb9ec45473d86fe64c07076dac26e86f4e71",
+      "local": "ff2dd06bbe3ae3f8ae2a2a14f6f5bb9ec45473d86fe64c07076dac26e86f4e71",
+      "status": "identical"
+    },
+    "src/orb/include/Converter.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Converter.h",
+      "upstream": "5ae748dfecd2030af9f5b9f7432d7e2ef84912336963efbfce87da2bc8632d75",
+      "local": "5ae748dfecd2030af9f5b9f7432d7e2ef84912336963efbfce87da2bc8632d75",
+      "status": "identical"
+    },
+    "src/orb/include/Frame.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Frame.h",
+      "upstream": "368bf57e62193ab9931688401d3c1363b7eef727e0569058c8744e2f218e4215",
+      "local": "881c3e9253222e576401e5f299d440429c7165f3bf0815973ba3ac0f198feb53",
+      "status": "modified"
+    },
+    "src/orb/include/FrameDrawer.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/FrameDrawer.h",
+      "upstream": "0302c06ab63cc875ca294ba1cb821759510e4c1a6ae8a15829100ed07986a855",
+      "local": "0302c06ab63cc875ca294ba1cb821759510e4c1a6ae8a15829100ed07986a855",
+      "status": "identical"
+    },
+    "src/orb/include/G2oTypes.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/G2oTypes.h",
+      "upstream": "97cdb8ef2afed30eca6d138f1946c90b05bd1b03f47ddca6c4fddf7bfc7d090c",
+      "local": "97cdb8ef2afed30eca6d138f1946c90b05bd1b03f47ddca6c4fddf7bfc7d090c",
+      "status": "identical"
+    },
+    "src/orb/include/GeometricTools.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/GeometricTools.h",
+      "upstream": "e0e00bd1139872322f83afedbe13e400dee7cf0701b9332c31edb792dc1adaaa",
+      "local": "e0e00bd1139872322f83afedbe13e400dee7cf0701b9332c31edb792dc1adaaa",
+      "status": "identical"
+    },
+    "src/orb/include/ImuTypes.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ImuTypes.h",
+      "upstream": "842567256c67feff8fc2235d303f9569617a000039b89f7253f81808dd300e85",
+      "local": "842567256c67feff8fc2235d303f9569617a000039b89f7253f81808dd300e85",
+      "status": "identical"
+    },
+    "src/orb/include/KeyFrame.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/KeyFrame.h",
+      "upstream": "bef849a9d9bc8167968dd68018146ea0d8f464e5da4d6726d92a0cba4f9d29e9",
+      "local": "bef849a9d9bc8167968dd68018146ea0d8f464e5da4d6726d92a0cba4f9d29e9",
+      "status": "identical"
+    },
+    "src/orb/include/KeyFrameDatabase.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/KeyFrameDatabase.h",
+      "upstream": "4b9179d323f59b0bddf818abbd11264a185ebf9eb410cdf9186573ff1be67650",
+      "local": "4b9179d323f59b0bddf818abbd11264a185ebf9eb410cdf9186573ff1be67650",
+      "status": "identical"
+    },
+    "src/orb/include/LocalMapping.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/LocalMapping.h",
+      "upstream": "c786993960d52b74a064c2e487f0e450f989b954b17585febb5e6f8d95e1915b",
+      "local": "8d7cb0f2976e0fc8628bc27551b5356cc82681184b5c8b2195e11593c41f006f",
+      "status": "modified"
+    },
+    "src/orb/include/LoopClosing.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/LoopClosing.h",
+      "upstream": "10e5900cea38d06a1a63a33ea59900346f9a28ce4f56867ced3a7c18de3b7854",
+      "local": "1eb17de0e3d8fa0813b35b13bf79ccc4af37e32138f493763ce0aff74b598d58",
+      "status": "modified"
+    },
+    "src/orb/include/MLPnPsolver.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/MLPnPsolver.h",
+      "upstream": "fe04bfeaf38e8dd1c9d71dfdb4f0397a2b7d74760a9b30e621b099b615d07642",
+      "local": "fe04bfeaf38e8dd1c9d71dfdb4f0397a2b7d74760a9b30e621b099b615d07642",
+      "status": "identical"
+    },
+    "src/orb/include/Map.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Map.h",
+      "upstream": "ae3fae7482ae519980a22a485de3b321e87b376c005bb74a6be268bff3b17330",
+      "local": "d96dd9cf2b939595ab18fbc04986cccaa75710556299607c1e061d7e0630d727",
+      "status": "modified"
+    },
+    "src/orb/include/MapDrawer.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/MapDrawer.h",
+      "upstream": "8b01916d4ad875bd67397f6496ad67e6463f7c6b66af44e606198c16c60c511e",
+      "local": "8b01916d4ad875bd67397f6496ad67e6463f7c6b66af44e606198c16c60c511e",
+      "status": "identical"
+    },
+    "src/orb/include/MapPoint.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/MapPoint.h",
+      "upstream": "5a9fe47b4e900c87f119c28a6cf0600a7e65f5811fc1550a258bf4a865865384",
+      "local": "7bfe27094b84a1fe1c1f924084b440bdacb43fdb674ebfc6a6febb414c819744",
+      "status": "modified"
+    },
+    "src/orb/include/ORBVocabulary.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ORBVocabulary.h",
+      "upstream": "f8ef5d8ffe6af6e56a79f02b216dcbc509e8c2075d8a62a31b49a9b791be90b4",
+      "local": "f8ef5d8ffe6af6e56a79f02b216dcbc509e8c2075d8a62a31b49a9b791be90b4",
+      "status": "identical"
+    },
+    "src/orb/include/ORBextractor.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ORBextractor.h",
+      "upstream": "0f6b92927ee8d4a69eaabdc9cbc473af5d61817a147f37ae97e2f6ac058388f9",
+      "local": "b102d774c973f4cdc7ed75500b10bf75fd50f9710663880cbf4388980ad90663",
+      "status": "modified"
+    },
+    "src/orb/include/ORBmatcher.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ORBmatcher.h",
+      "upstream": "9409ee41fc9c12f0167e8ae92da9b16209b071ea9b463b8fc6e0456e1b67b759",
+      "local": "48fe375036b9de996c100b08c4003240509f161c0307fbeb10f0f98a6f84bd67",
+      "status": "modified"
+    },
+    "src/orb/include/OptimizableTypes.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/OptimizableTypes.h",
+      "upstream": "e849689b824fc066fbe4ed9b9991a6734f8701098d85331a10ff99f3d622f9ca",
+      "local": "e849689b824fc066fbe4ed9b9991a6734f8701098d85331a10ff99f3d622f9ca",
+      "status": "identical"
+    },
+    "src/orb/include/Optimizer.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Optimizer.h",
+      "upstream": "6fdd0974980adf1caac9856c1fa484253a8a4705f4d68e85d6bcad965c7261e3",
+      "local": "b2ad1bfde906105f9b8911f44b05e21608596041ec5ea91592feb11827ce15e0",
+      "status": "modified"
+    },
+    "src/orb/include/SerializationUtils.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/SerializationUtils.h",
+      "upstream": "6b18aa6e5e6af97b4e803812af0d42d627f9ad48a936e4b57cdc60c72cf4d0cc",
+      "local": "6b18aa6e5e6af97b4e803812af0d42d627f9ad48a936e4b57cdc60c72cf4d0cc",
+      "status": "identical"
+    },
+    "src/orb/include/Settings.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Settings.h",
+      "upstream": "1a04bc0eafe5019b0559f33aa0193ef35f921b82afc34fd9a5c61ba1364227bb",
+      "local": "1a04bc0eafe5019b0559f33aa0193ef35f921b82afc34fd9a5c61ba1364227bb",
+      "status": "identical"
+    },
+    "src/orb/include/Sim3Solver.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Sim3Solver.h",
+      "upstream": "0f390ef7a2aa3dec3bf8e7bbef0ac089ffe733dbfc13b49510c25eaf85f229a1",
+      "local": "0f390ef7a2aa3dec3bf8e7bbef0ac089ffe733dbfc13b49510c25eaf85f229a1",
+      "status": "identical"
+    },
+    "src/orb/include/System.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/System.h",
+      "upstream": "1e353f2c511ffa85ee26ec48c7a6e733754bf5ecef47c9f7f83f70be3db7f310",
+      "local": "955f90a78eb56f42cefa18c00dcdda858e113a2a0078c6ce33ffa24b972efc88",
+      "status": "modified"
+    },
+    "src/orb/include/Tracking.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Tracking.h",
+      "upstream": "9b20af086b2365edd60721fdab10683e69808717e5cabac21274faabf7989ec3",
+      "local": "aab441c13043132de71dcfabf94bf0088c78b2e6703f2d261123ef4d624dccc6",
+      "status": "modified"
+    },
+    "src/orb/include/TwoViewReconstruction.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/TwoViewReconstruction.h",
+      "upstream": "7e31773a4993c05b24c42934359e4e9753f3ca0bac5a60afa121aaec268eacc4",
+      "local": "7e31773a4993c05b24c42934359e4e9753f3ca0bac5a60afa121aaec268eacc4",
+      "status": "identical"
+    },
+    "src/orb/include/Viewer.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Viewer.h",
+      "upstream": "ca67dbee936edbeb1b9e2fe2fc4c5f13e08ea01df1883b332f652b35cf5bd738",
+      "local": "ca67dbee936edbeb1b9e2fe2fc4c5f13e08ea01df1883b332f652b35cf5bd738",
+      "status": "identical"
+    },
+    "src/orb/src/Atlas.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Atlas.cc",
+      "upstream": "1f73d474364e72305c88f235e23a3873f97a07b9e512b460009e32e58371d5ea",
+      "local": "007a723f0bda95f36f5465a3df0fa7b1aa666ccd09451d518cfc017d5cccc9b2",
+      "status": "modified"
+    },
+    "src/orb/src/CameraModels/KannalaBrandt8.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "src/CameraModels/KannalaBrandt8.cpp",
+      "upstream": "e73819dc9326325adaf1e3c1b26ec0100b5d9788a399cd23208caedaf8ec0e81",
+      "local": "e73819dc9326325adaf1e3c1b26ec0100b5d9788a399cd23208caedaf8ec0e81",
+      "status": "identical"
+    },
+    "src/orb/src/CameraModels/Pinhole.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "src/CameraModels/Pinhole.cpp",
+      "upstream": "9862467de077ffcf49a0aa70fc68dcd3ffa5ea9310c3645574c97aecee981850",
+      "local": "9862467de077ffcf49a0aa70fc68dcd3ffa5ea9310c3645574c97aecee981850",
+      "status": "identical"
+    },
+    "src/orb/src/Config.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Config.cc",
+      "upstream": "8a9e6982af8a365b22a4beb0d97116989df292abdc66e97fd12275b498d0abbb",
+      "local": "8a9e6982af8a365b22a4beb0d97116989df292abdc66e97fd12275b498d0abbb",
+      "status": "identical"
+    },
+    "src/orb/src/Converter.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Converter.cc",
+      "upstream": "ab4279ecf305cd8c3c733d5f84a17051c60df94481aa97ff73555b8cf6afe839",
+      "local": "ab4279ecf305cd8c3c733d5f84a17051c60df94481aa97ff73555b8cf6afe839",
+      "status": "identical"
+    },
+    "src/orb/src/Frame.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Frame.cc",
+      "upstream": "67e0c446d9da80db11aceee4ff2664487cfe1f2502bc50d843ff7471917eb42e",
+      "local": "ac19144b7673627b2c9c82987d2d1839cb989fde2a6aed8e556d3d99c34257f1",
+      "status": "modified"
+    },
+    "src/orb/src/FrameDrawer.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/FrameDrawer.cc",
+      "upstream": "0ac1553f3f15c2860006d6d38c76d7da53566ede52dd8dd66c98392977f50f50",
+      "local": "0ac1553f3f15c2860006d6d38c76d7da53566ede52dd8dd66c98392977f50f50",
+      "status": "identical"
+    },
+    "src/orb/src/G2oTypes.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/G2oTypes.cc",
+      "upstream": "0a96d5600440601ce9c8dcdedfa8c63c80b2285fbca6c81db3d983180ff34252",
+      "local": "d7fd36d49c1a1a1fda852f694ee094309c257687887348b55706af9f446e1102",
+      "status": "modified"
+    },
+    "src/orb/src/GeometricTools.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/GeometricTools.cc",
+      "upstream": "7bbd9e2b379665e1e1951de05786c156dc2d4f80efa090b8d203e97e16e09d2b",
+      "local": "7bbd9e2b379665e1e1951de05786c156dc2d4f80efa090b8d203e97e16e09d2b",
+      "status": "identical"
+    },
+    "src/orb/src/ImuTypes.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/ImuTypes.cc",
+      "upstream": "d33f157fea6efeefa5ba5ce43ee110e971ff08087f212de6a9fee1ea72dd3762",
+      "local": "d33f157fea6efeefa5ba5ce43ee110e971ff08087f212de6a9fee1ea72dd3762",
+      "status": "identical"
+    },
+    "src/orb/src/KeyFrame.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/KeyFrame.cc",
+      "upstream": "cbf89046b758e56bb3327f72cbf920e936ead85805d11a70f2ecd1eb55c5df17",
+      "local": "cbf89046b758e56bb3327f72cbf920e936ead85805d11a70f2ecd1eb55c5df17",
+      "status": "identical"
+    },
+    "src/orb/src/KeyFrameDatabase.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/KeyFrameDatabase.cc",
+      "upstream": "5350a6b1774333f1f318cff950b62c39fc718474ad86ef209bce3f578856b5f2",
+      "local": "5350a6b1774333f1f318cff950b62c39fc718474ad86ef209bce3f578856b5f2",
+      "status": "identical"
+    },
+    "src/orb/src/LocalMapping.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/LocalMapping.cc",
+      "upstream": "6da465cd5b88b6278188935f7b9264d493dd88d3487a75bccf4614bd40c8a30e",
+      "local": "a26c32f3dc20e313c8782e6b89fa8695d0718e244401e15b55633fb60ed71f88",
+      "status": "modified"
+    },
+    "src/orb/src/LoopClosing.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/LoopClosing.cc",
+      "upstream": "00646de5da317e268534ffe556786e51e71e46d52ab142c17bab0b42e7287785",
+      "local": "669f9d27f45fcdfbeb13bb8138683363cb662c308b06d2384fae8f1fee16fdac",
+      "status": "modified"
+    },
+    "src/orb/src/MLPnPsolver.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "src/MLPnPsolver.cpp",
+      "upstream": "43fb4bbd7169d24f3118c83cd1a79f083476ac439926ffca068568d15cc7bdcf",
+      "local": "43fb4bbd7169d24f3118c83cd1a79f083476ac439926ffca068568d15cc7bdcf",
+      "status": "identical"
+    },
+    "src/orb/src/Map.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Map.cc",
+      "upstream": "5aa232fb8dc1b2892c5c9869f46ec3ce7c88766b90345e20ef528485cd4ec1b9",
+      "local": "b643a7cb45f2d5e7231b7932755a4f1f27caaf6ab69c409576c884087c45fa9f",
+      "status": "modified"
+    },
+    "src/orb/src/MapDrawer.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/MapDrawer.cc",
+      "upstream": "7a4289a207797cbafc273132dd573fe99ae7829d63da42782ffd982c0918a445",
+      "local": "7a4289a207797cbafc273132dd573fe99ae7829d63da42782ffd982c0918a445",
+      "status": "identical"
+    },
+    "src/orb/src/MapPoint.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/MapPoint.cc",
+      "upstream": "99f2e631cbcedf5bd90359724d0faad64120416e0750bd1b2b78c7945ca19123",
+      "local": "6178ef2d1393919c488f476d6bd5f163f55c97cafde893ee755664eb10b01d2d",
+      "status": "modified"
+    },
+    "src/orb/src/ORBextractor.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/ORBextractor.cc",
+      "upstream": "c63ba40006b94d23cf93fd832fd7a48af835ddf087fb5dcc7caf9692b397f576",
+      "local": "028abf07b2a2cc08a15dffe6cac9a9bcd44bccaed1f08da75d3dd1c8ce06ac0b",
+      "status": "modified"
+    },
+    "src/orb/src/ORBmatcher.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/ORBmatcher.cc",
+      "upstream": "ca66fed46590033c7a02e0e9452cfdb5348c41d691123655695c31ff3a681ab1",
+      "local": "ffa61ed45398e1a1ce0d5fc0e184d3faeddc560232d0064bb3c814fd03390ba9",
+      "status": "modified"
+    },
+    "src/orb/src/OptimizableTypes.cpp": {
+      "project": "ORB_SLAM3",
+      "path": "src/OptimizableTypes.cpp",
+      "upstream": "53288e031c2e7f254e834139c820ff17384f97cf53a042deeb3f5e97b9b4c733",
+      "local": "53288e031c2e7f254e834139c820ff17384f97cf53a042deeb3f5e97b9b4c733",
+      "status": "identical"
+    },
+    "src/orb/src/Optimizer.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Optimizer.cc",
+      "upstream": "a1ab6e9eb182ed518902ea4fb4db2bd1afb87353f5c790f6989ff60569516261",
+      "local": "7a19f314a9a7aa70eb8bc27e7ae38478d0b917ed5b7f62d1a1cc1a61760ec10e",
+      "status": "modified"
+    },
+    "src/orb/src/Settings.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Settings.cc",
+      "upstream": "bfa34355c01cf497ba5edbc3631fe403fb084e961386b832a62ed12a1fea261e",
+      "local": "bfa34355c01cf497ba5edbc3631fe403fb084e961386b832a62ed12a1fea261e",
+      "status": "identical"
+    },
+    "src/orb/src/Sim3Solver.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Sim3Solver.cc",
+      "upstream": "5ec63bc27f0e9734ad3de26e023e40751f9ecee77295b35767d665752e4a28f6",
+      "local": "5ec63bc27f0e9734ad3de26e023e40751f9ecee77295b35767d665752e4a28f6",
+      "status": "identical"
+    },
+    "src/orb/src/System.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/System.cc",
+      "upstream": "935dd45007a75d6750bb8c3b5c41f4edb91b7ef0b0944f655d4348955bbd168a",
+      "local": "cff6ba436323c2dbc56e7e5ddde562dcdf888dc0444cc32c0703b2a492f01104",
+      "status": "modified"
+    },
+    "src/orb/src/Tracking.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Tracking.cc",
+      "upstream": "3a3654bcc675f859cce1f2fb28ab32a129e8d734d0ac3d55417ff8b47a013264",
+      "local": "2e2fa4f4921032aa241b4f523341b6dc4bea8be0f836600e7da337e35d5edd4b",
+      "status": "modified"
+    },
+    "src/orb/src/TwoViewReconstruction.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/TwoViewReconstruction.cc",
+      "upstream": "6f28157a672b98e154bfc1d8a40e512828002ab935c1222a67b301bb8c47f6d2",
+      "local": "6f28157a672b98e154bfc1d8a40e512828002ab935c1222a67b301bb8c47f6d2",
+      "status": "identical"
+    },
+    "src/orb/src/Viewer.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Viewer.cc",
+      "upstream": "a6a15d3055654dc44db5209f2ae0cff4daa670508a42ab9dc623c46b197e2388",
+      "local": "a6a15d3055654dc44db5209f2ae0cff4daa670508a42ab9dc623c46b197e2388",
+      "status": "identical"
+    },
+    "src/owner/Map.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/Map.cc",
+      "upstream": "5aa232fb8dc1b2892c5c9869f46ec3ce7c88766b90345e20ef528485cd4ec1b9",
+      "local": "9e4cb0e923f31b8ab93abd212bfb151b8f17f5a807b54acbc9ffa2fe274e018a",
+      "status": "modified"
+    },
+    "src/owner/System.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/System.cc",
+      "upstream": "935dd45007a75d6750bb8c3b5c41f4edb91b7ef0b0944f655d4348955bbd168a",
+      "local": "d9cde297da608393234859fbd537ca153e9a44f7fe09f01fead5f6fd39d055a0",
+      "status": "modified"
+    },
+    "src/owner/include/Atlas.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Atlas.h",
+      "upstream": "16a90abe764df6931f67bda5ad834c0f5286b6ebac271d45a3642ce05855991a",
+      "local": "340056a902e52248b334d235441e9e5fe3faabdb503f793a62ce1a33d106b11f",
+      "status": "modified"
+    },
+    "src/owner/include/CameraModels/GeometricCamera.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/CameraModels/GeometricCamera.h",
+      "upstream": "0d19c3f1299fc162959a720a24da1f97b7c110ed687e6237c2e5c070070d7d89",
+      "local": "0d19c3f1299fc162959a720a24da1f97b7c110ed687e6237c2e5c070070d7d89",
+      "status": "identical"
+    },
+    "src/owner/include/CameraModels/KannalaBrandt8.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/CameraModels/KannalaBrandt8.h",
+      "upstream": "99429f3cd47fcff65052edb2d925e8a36b4e53d0920f9d73aefdbb9868ce0b23",
+      "local": "99429f3cd47fcff65052edb2d925e8a36b4e53d0920f9d73aefdbb9868ce0b23",
+      "status": "identical"
+    },
+    "src/owner/include/CameraModels/Pinhole.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/CameraModels/Pinhole.h",
+      "upstream": "7bc668d63e6cffe5648aba67251ccb37d0145f01683142c396ab4e5bb766e2c3",
+      "local": "7bc668d63e6cffe5648aba67251ccb37d0145f01683142c396ab4e5bb766e2c3",
+      "status": "identical"
+    },
+    "src/owner/include/Config.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Config.h",
+      "upstream": "ff2dd06bbe3ae3f8ae2a2a14f6f5bb9ec45473d86fe64c07076dac26e86f4e71",
+      "local": "ff2dd06bbe3ae3f8ae2a2a14f6f5bb9ec45473d86fe64c07076dac26e86f4e71",
+      "status": "identical"
+    },
+    "src/owner/include/Converter.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Converter.h",
+      "upstream": "5ae748dfecd2030af9f5b9f7432d7e2ef84912336963efbfce87da2bc8632d75",
+      "local": "5ae748dfecd2030af9f5b9f7432d7e2ef84912336963efbfce87da2bc8632d75",
+      "status": "identical"
+    },
+    "src/owner/include/Frame.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Frame.h",
+      "upstream": "368bf57e62193ab9931688401d3c1363b7eef727e0569058c8744e2f218e4215",
+      "local": "881c3e9253222e576401e5f299d440429c7165f3bf0815973ba3ac0f198feb53",
+      "status": "modified"
+    },
+    "src/owner/include/FrameDrawer.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/FrameDrawer.h",
+      "upstream": "0302c06ab63cc875ca294ba1cb821759510e4c1a6ae8a15829100ed07986a855",
+      "local": "0302c06ab63cc875ca294ba1cb821759510e4c1a6ae8a15829100ed07986a855",
+      "status": "identical"
+    },
+    "src/owner/include/G2oTypes.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/G2oTypes.h",
+      "upstream": "97cdb8ef2afed30eca6d138f1946c90b05bd1b03f47ddca6c4fddf7bfc7d090c",
+      "local": "97cdb8ef2afed30eca6d138f1946c90b05bd1b03f47ddca6c4fddf7bfc7d090c",
+      "status": "identical"
+    },
+    "src/owner/include/GeometricTools.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/GeometricTools.h",
+      "upstream": "e0e00bd1139872322f83afedbe13e400dee7cf0701b9332c31edb792dc1adaaa",
+      "local": "e0e00bd1139872322f83afedbe13e400dee7cf0701b9332c31edb792dc1adaaa",
+      "status": "identical"
+    },
+    "src/owner/include/ImuTypes.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ImuTypes.h",
+      "upstream": "842567256c67feff8fc2235d303f9569617a000039b89f7253f81808dd300e85",
+      "local": "842567256c67feff8fc2235d303f9569617a000039b89f7253f81808dd300e85",
+      "status": "identical"
+    },
+    "src/owner/include/KeyFrame.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/KeyFrame.h",
+      "upstream": "bef849a9d9bc8167968dd68018146ea0d8f464e5da4d6726d92a0cba4f9d29e9",
+      "local": "bef849a9d9bc8167968dd68018146ea0d8f464e5da4d6726d92a0cba4f9d29e9",
+      "status": "identical"
+    },
+    "src/owner/include/KeyFrameDatabase.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/KeyFrameDatabase.h",
+      "upstream": "4b9179d323f59b0bddf818abbd11264a185ebf9eb410cdf9186573ff1be67650",
+      "local": "4b9179d323f59b0bddf818abbd11264a185ebf9eb410cdf9186573ff1be67650",
+      "status": "identical"
+    },
+    "src/owner/include/LocalMapping.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/LocalMapping.h",
+      "upstream": "c786993960d52b74a064c2e487f0e450f989b954b17585febb5e6f8d95e1915b",
+      "local": "8d7cb0f2976e0fc8628bc27551b5356cc82681184b5c8b2195e11593c41f006f",
+      "status": "modified"
+    },
+    "src/owner/include/LoopClosing.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/LoopClosing.h",
+      "upstream": "10e5900cea38d06a1a63a33ea59900346f9a28ce4f56867ced3a7c18de3b7854",
+      "local": "1eb17de0e3d8fa0813b35b13bf79ccc4af37e32138f493763ce0aff74b598d58",
+      "status": "modified"
+    },
+    "src/owner/include/MLPnPsolver.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/MLPnPsolver.h",
+      "upstream": "fe04bfeaf38e8dd1c9d71dfdb4f0397a2b7d74760a9b30e621b099b615d07642",
+      "local": "fe04bfeaf38e8dd1c9d71dfdb4f0397a2b7d74760a9b30e621b099b615d07642",
+      "status": "identical"
+    },
+    "src/owner/include/Map.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Map.h",
+      "upstream": "ae3fae7482ae519980a22a485de3b321e87b376c005bb74a6be268bff3b17330",
+      "local": "50d68c5ee1990b8a6f5b6b1c010cc1683a5b0017081e4d1e7f94066310e3361c",
+      "status": "modified"
+    },
+    "src/owner/include/MapDrawer.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/MapDrawer.h",
+      "upstream": "8b01916d4ad875bd67397f6496ad67e6463f7c6b66af44e606198c16c60c511e",
+      "local": "8b01916d4ad875bd67397f6496ad67e6463f7c6b66af44e606198c16c60c511e",
+      "status": "identical"
+    },
+    "src/owner/include/MapPoint.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/MapPoint.h",
+      "upstream": "5a9fe47b4e900c87f119c28a6cf0600a7e65f5811fc1550a258bf4a865865384",
+      "local": "7bfe27094b84a1fe1c1f924084b440bdacb43fdb674ebfc6a6febb414c819744",
+      "status": "modified"
+    },
+    "src/owner/include/ORBVocabulary.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ORBVocabulary.h",
+      "upstream": "f8ef5d8ffe6af6e56a79f02b216dcbc509e8c2075d8a62a31b49a9b791be90b4",
+      "local": "f8ef5d8ffe6af6e56a79f02b216dcbc509e8c2075d8a62a31b49a9b791be90b4",
+      "status": "identical"
+    },
+    "src/owner/include/ORBextractor.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ORBextractor.h",
+      "upstream": "0f6b92927ee8d4a69eaabdc9cbc473af5d61817a147f37ae97e2f6ac058388f9",
+      "local": "b102d774c973f4cdc7ed75500b10bf75fd50f9710663880cbf4388980ad90663",
+      "status": "modified"
+    },
+    "src/owner/include/ORBmatcher.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ORBmatcher.h",
+      "upstream": "9409ee41fc9c12f0167e8ae92da9b16209b071ea9b463b8fc6e0456e1b67b759",
+      "local": "48fe375036b9de996c100b08c4003240509f161c0307fbeb10f0f98a6f84bd67",
+      "status": "modified"
+    },
+    "src/owner/include/OptimizableTypes.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/OptimizableTypes.h",
+      "upstream": "e849689b824fc066fbe4ed9b9991a6734f8701098d85331a10ff99f3d622f9ca",
+      "local": "e849689b824fc066fbe4ed9b9991a6734f8701098d85331a10ff99f3d622f9ca",
+      "status": "identical"
+    },
+    "src/owner/include/Optimizer.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Optimizer.h",
+      "upstream": "6fdd0974980adf1caac9856c1fa484253a8a4705f4d68e85d6bcad965c7261e3",
+      "local": "b2ad1bfde906105f9b8911f44b05e21608596041ec5ea91592feb11827ce15e0",
+      "status": "modified"
+    },
+    "src/owner/include/SerializationUtils.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/SerializationUtils.h",
+      "upstream": "6b18aa6e5e6af97b4e803812af0d42d627f9ad48a936e4b57cdc60c72cf4d0cc",
+      "local": "6b18aa6e5e6af97b4e803812af0d42d627f9ad48a936e4b57cdc60c72cf4d0cc",
+      "status": "identical"
+    },
+    "src/owner/include/Settings.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Settings.h",
+      "upstream": "1a04bc0eafe5019b0559f33aa0193ef35f921b82afc34fd9a5c61ba1364227bb",
+      "local": "1a04bc0eafe5019b0559f33aa0193ef35f921b82afc34fd9a5c61ba1364227bb",
+      "status": "identical"
+    },
+    "src/owner/include/Sim3Solver.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Sim3Solver.h",
+      "upstream": "0f390ef7a2aa3dec3bf8e7bbef0ac089ffe733dbfc13b49510c25eaf85f229a1",
+      "local": "0f390ef7a2aa3dec3bf8e7bbef0ac089ffe733dbfc13b49510c25eaf85f229a1",
+      "status": "identical"
+    },
+    "src/owner/include/System.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/System.h",
+      "upstream": "1e353f2c511ffa85ee26ec48c7a6e733754bf5ecef47c9f7f83f70be3db7f310",
+      "local": "955f90a78eb56f42cefa18c00dcdda858e113a2a0078c6ce33ffa24b972efc88",
+      "status": "modified"
+    },
+    "src/owner/include/Tracking.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Tracking.h",
+      "upstream": "9b20af086b2365edd60721fdab10683e69808717e5cabac21274faabf7989ec3",
+      "local": "aab441c13043132de71dcfabf94bf0088c78b2e6703f2d261123ef4d624dccc6",
+      "status": "modified"
+    },
+    "src/owner/include/TwoViewReconstruction.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/TwoViewReconstruction.h",
+      "upstream": "7e31773a4993c05b24c42934359e4e9753f3ca0bac5a60afa121aaec268eacc4",
+      "local": "7e31773a4993c05b24c42934359e4e9753f3ca0bac5a60afa121aaec268eacc4",
+      "status": "identical"
+    },
+    "src/owner/include/Viewer.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/Viewer.h",
+      "upstream": "ca67dbee936edbeb1b9e2fe2fc4c5f13e08ea01df1883b332f652b35cf5bd738",
+      "local": "ca67dbee936edbeb1b9e2fe2fc4c5f13e08ea01df1883b332f652b35cf5bd738",
+      "status": "identical"
+    },
+    "src/ba/native_imu/ImuTypes.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/ImuTypes.cc",
+      "upstream": "d33f157fea6efeefa5ba5ce43ee110e971ff08087f212de6a9fee1ea72dd3762",
+      "local": "e8f16eb66cdf16ce17ef3a45fa93e1efcac9363b895b92ac38e0837ae1a3fcf6",
+      "status": "modified"
+    },
+    "src/ba/native_imu/ImuTypes.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/ImuTypes.h",
+      "upstream": "842567256c67feff8fc2235d303f9569617a000039b89f7253f81808dd300e85",
+      "local": "842567256c67feff8fc2235d303f9569617a000039b89f7253f81808dd300e85",
+      "status": "identical"
+    },
+    "src/ba/native_imu/SerializationUtils.h": {
+      "project": "ORB_SLAM3",
+      "path": "include/SerializationUtils.h",
+      "upstream": "6b18aa6e5e6af97b4e803812af0d42d627f9ad48a936e4b57cdc60c72cf4d0cc",
+      "local": "6b18aa6e5e6af97b4e803812af0d42d627f9ad48a936e4b57cdc60c72cf4d0cc",
+      "status": "identical"
+    },
+    "src/fast_lio/CMakeLists.txt": {
+      "project": "FAST_LIO_ROS2",
+      "path": "CMakeLists.txt",
+      "upstream": "4483d4f3072cb2fb448d69b4105b410839fd9bbfcb5c9794737dd68eb2f74f45",
+      "local": "1909cb273ee7003dc5ce899a04e5da20d17d242ce1fffa52a071dd8013932750",
+      "status": "modified"
+    },
+    "src/fast_lio/LICENSE": {
+      "project": "FAST_LIO_ROS2",
+      "path": "LICENSE",
+      "upstream": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "local": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "status": "identical"
+    },
+    "src/fast_lio/include/Exp_mat.h": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/Exp_mat.h",
+      "upstream": "abce87e1fb0e60febf42f38b75f4c018bac24c1bf652e26b7a510a9296d3031d",
+      "local": "abce87e1fb0e60febf42f38b75f4c018bac24c1bf652e26b7a510a9296d3031d",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/esekfom/esekfom.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/esekfom/esekfom.hpp",
+      "upstream": "b990411209fe06ae64112c8bc807b0c2a13922fc1460ec2745c6701cc9344e85",
+      "local": "141627d2af2dd5d075af5c2b642f707ff15b44003fc7f8306bccedd1fb700381",
+      "status": "modified"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/esekfom/util.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/esekfom/util.hpp",
+      "upstream": "3c4265d25ea3f8c7f586d1e34bc352e981e09e30555e42011cd23a0a147d6918",
+      "local": "3c4265d25ea3f8c7f586d1e34bc352e981e09e30555e42011cd23a0a147d6918",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/build_manifold.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/build_manifold.hpp",
+      "upstream": "0e88522551d02e78dc995e6c9d7883d9ecca7190379ec047ab839fff7186ea0f",
+      "local": "0e88522551d02e78dc995e6c9d7883d9ecca7190379ec047ab839fff7186ea0f",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/src/SubManifold.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/src/SubManifold.hpp",
+      "upstream": "96709f0f453a0c8776b1969064275ebf14dc5234b7024e68eb1cfc51a513864f",
+      "local": "96709f0f453a0c8776b1969064275ebf14dc5234b7024e68eb1cfc51a513864f",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/src/mtkmath.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/src/mtkmath.hpp",
+      "upstream": "f9627989cf578f35ec5594a6956b4e9283d4dd109b26e7d2621682c508546295",
+      "local": "f9627989cf578f35ec5594a6956b4e9283d4dd109b26e7d2621682c508546295",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/src/vectview.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/src/vectview.hpp",
+      "upstream": "7855408124ea65df4423bae5f97d5104af5552318796bc6324bdbf98a45101f3",
+      "local": "7855408124ea65df4423bae5f97d5104af5552318796bc6324bdbf98a45101f3",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/startIdx.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/startIdx.hpp",
+      "upstream": "79cdc368bb4e083f5fda7549094c0aba8b599aee1f88e9f2a8b7fa785bf1f757",
+      "local": "79cdc368bb4e083f5fda7549094c0aba8b599aee1f88e9f2a8b7fa785bf1f757",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/types/S2.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/types/S2.hpp",
+      "upstream": "f861be0bbb1a80d968189c90f9ef6b8e56b5f4bb19a9043a2e41c9397c215d56",
+      "local": "f861be0bbb1a80d968189c90f9ef6b8e56b5f4bb19a9043a2e41c9397c215d56",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/types/SOn.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/types/SOn.hpp",
+      "upstream": "90a8384a05d656698e6826b892561dc6cd619b62a7e32f9e6e3a9253e5e0c8aa",
+      "local": "90a8384a05d656698e6826b892561dc6cd619b62a7e32f9e6e3a9253e5e0c8aa",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/types/vect.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/types/vect.hpp",
+      "upstream": "771ecededd51dc694bdadb57f8a49fad7bc6091c6f6112142096954649ac405f",
+      "local": "771ecededd51dc694bdadb57f8a49fad7bc6091c6f6112142096954649ac405f",
+      "status": "identical"
+    },
+    "src/fast_lio/include/IKFoM_toolkit/mtk/types/wrapped_cv_mat.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/IKFoM_toolkit/mtk/types/wrapped_cv_mat.hpp",
+      "upstream": "3040f43fcb4195a2572a8819be012ebd2c4b59a38cfae86fcac3e01d7039a589",
+      "local": "3040f43fcb4195a2572a8819be012ebd2c4b59a38cfae86fcac3e01d7039a589",
+      "status": "identical"
+    },
+    "src/fast_lio/include/common_lib.h": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/common_lib.h",
+      "upstream": "bd9d6cf500f6f77e880c0cbf451ce6fc8b0e6d638773a4580a1ee779744e9e54",
+      "local": "e635081388480f961cc1fd99495163e6d4df96c544314828b81f48bc51ba039b",
+      "status": "modified"
+    },
+    "src/fast_lio/include/so3_math.h": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/so3_math.h",
+      "upstream": "e02f73dc804c3f539a80fe49d4221a85dbfeaee4cf0b643d7af062b49148e9f7",
+      "local": "e02f73dc804c3f539a80fe49d4221a85dbfeaee4cf0b643d7af062b49148e9f7",
+      "status": "identical"
+    },
+    "src/fast_lio/include/use-ikfom.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "include/use-ikfom.hpp",
+      "upstream": "1ee2c078ee757ff2dffedf48da764daec152baa79876a70785d010cc2e6165ab",
+      "local": "1ee2c078ee757ff2dffedf48da764daec152baa79876a70785d010cc2e6165ab",
+      "status": "identical"
+    },
+    "src/fast_lio/msg/Pose6D.msg": {
+      "project": "FAST_LIO_ROS2",
+      "path": "msg/Pose6D.msg",
+      "upstream": "91b5397207076295c2b20273552b80267e258a749ae1a932dc00f48cfc31334f",
+      "local": "91b5397207076295c2b20273552b80267e258a749ae1a932dc00f48cfc31334f",
+      "status": "identical"
+    },
+    "src/fast_lio/package.xml": {
+      "project": "FAST_LIO_ROS2",
+      "path": "package.xml",
+      "upstream": "a5c9a445f5dd7e69e0ad3c181627ff881e10bfc0ec897830fc69848e4e5cb554",
+      "local": "4100f4f8b0d052519f0e36caabab8217810d7d286252f87bd943965a26fd56bc",
+      "status": "modified"
+    },
+    "src/fast_lio/src/IMU_Processing.hpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "src/IMU_Processing.hpp",
+      "upstream": "2b786c50c255a118fe95c9b017ef13af9e27a79b0624a718d4e192c3e5ca138d",
+      "local": "467c3c9ad6b633f1a979230947dcf9badf53b4b15957f3f5dd39228a979cddbb",
+      "status": "modified"
+    },
+    "src/fast_lio/src/laserMapping.cpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "src/laserMapping.cpp",
+      "upstream": "63fc4d567e3952d4c7a5d08a9d3b15ded6ceb919ae75f463abf25c851c1af1f9",
+      "local": "b0036b2b4921bb6b1fcfd37702bf3bc3306e7fbf27059fbb5dd950ac9a23e3d0",
+      "status": "modified"
+    },
+    "src/fast_lio/src/preprocess.cpp": {
+      "project": "FAST_LIO_ROS2",
+      "path": "src/preprocess.cpp",
+      "upstream": "b95e50ff9b7ea976ada49b1f90a33c9c738c0d74481da6c4639e8d99f512260b",
+      "local": "64870dadcf47e86bbb365b00b6f295448bc5b353d2dc4a365bc327a26ad062b8",
+      "status": "modified"
+    },
+    "src/fast_lio/src/preprocess.h": {
+      "project": "FAST_LIO_ROS2",
+      "path": "src/preprocess.h",
+      "upstream": "a03d369d1104a7bf1a3c4fe7e73cfac30de568c0cb0ed5791aa09be21ee52dee",
+      "local": "a03d369d1104a7bf1a3c4fe7e73cfac30de568c0cb0ed5791aa09be21ee52dee",
+      "status": "identical"
+    },
+    "src/guide/elsed/ELSED.cpp": {
+      "project": "ELSED",
+      "path": "src/ELSED.cpp",
+      "upstream": "f3be63b7ef460d243fbbad8f2122d554ee9ef3b1864d53cc125845e3c74d0890",
+      "local": "f3be63b7ef460d243fbbad8f2122d554ee9ef3b1864d53cc125845e3c74d0890",
+      "status": "identical"
+    },
+    "src/guide/elsed/ELSED.h": {
+      "project": "ELSED",
+      "path": "src/ELSED.h",
+      "upstream": "c543e4abd6d6a3299e3c9d5069e3c709ed72ad7c4b1bbce8a70b94ae2bcfbba1",
+      "local": "c543e4abd6d6a3299e3c9d5069e3c709ed72ad7c4b1bbce8a70b94ae2bcfbba1",
+      "status": "identical"
+    },
+    "src/guide/elsed/EdgeDrawer.cpp": {
+      "project": "ELSED",
+      "path": "src/EdgeDrawer.cpp",
+      "upstream": "b6046ee3c84f3dfe51c8b212dc8eb94bcfc691bdae0a48732ca8c9607479c4ed",
+      "local": "b6046ee3c84f3dfe51c8b212dc8eb94bcfc691bdae0a48732ca8c9607479c4ed",
+      "status": "identical"
+    },
+    "src/guide/elsed/EdgeDrawer.h": {
+      "project": "ELSED",
+      "path": "src/EdgeDrawer.h",
+      "upstream": "57d6a93d78f45c3001e82d13e8311ac095ab22ad1a95139ec723637f839fe661",
+      "local": "57d6a93d78f45c3001e82d13e8311ac095ab22ad1a95139ec723637f839fe661",
+      "status": "identical"
+    },
+    "src/guide/elsed/FullSegmentInfo.cpp": {
+      "project": "ELSED",
+      "path": "src/FullSegmentInfo.cpp",
+      "upstream": "8f7159ae8d541c121aae788794b924832c1f28e1d3724ba43606cdf4a8b7c66c",
+      "local": "8f7159ae8d541c121aae788794b924832c1f28e1d3724ba43606cdf4a8b7c66c",
+      "status": "identical"
+    },
+    "src/guide/elsed/FullSegmentInfo.h": {
+      "project": "ELSED",
+      "path": "src/FullSegmentInfo.h",
+      "upstream": "085cdd2815f798b52ea7d2dca2ff1c8ad174dd27774c9b02b110d72f0128991d",
+      "local": "085cdd2815f798b52ea7d2dca2ff1c8ad174dd27774c9b02b110d72f0128991d",
+      "status": "identical"
+    },
+    "src/guide/elsed/LICENSE": {
+      "project": "ELSED",
+      "path": "LICENSE",
+      "upstream": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "local": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "status": "identical"
+    },
+    "src/guide/elsed/Utils.h": {
+      "project": "ELSED",
+      "path": "src/Utils.h",
+      "upstream": "e7537b9652e2345ccb6bd309bfb675602a9faf58a4117565ef031f362dd531cf",
+      "local": "e7537b9652e2345ccb6bd309bfb675602a9faf58a4117565ef031f362dd531cf",
+      "status": "identical"
+    },
+    "src/livox/LICENSE.txt": {
+      "project": "livox_ros_driver2",
+      "path": "LICENSE.txt",
+      "upstream": "5d965fd1439196751d5ccad8064a51dafdb2d88548174bb5516d393c7a4c0717",
+      "local": "5d965fd1439196751d5ccad8064a51dafdb2d88548174bb5516d393c7a4c0717",
+      "status": "identical"
+    },
+    "src/livox/msg/CustomMsg.msg": {
+      "project": "livox_ros_driver2",
+      "path": "msg/CustomMsg.msg",
+      "upstream": "f42d6709db951b1fa307e929e742c0593cbf0d1b0ff977d2ed63ad8d7cee0a96",
+      "local": "f42d6709db951b1fa307e929e742c0593cbf0d1b0ff977d2ed63ad8d7cee0a96",
+      "status": "identical"
+    },
+    "src/livox/msg/CustomPoint.msg": {
+      "project": "livox_ros_driver2",
+      "path": "msg/CustomPoint.msg",
+      "upstream": "b64b31a8edc8c8b3765d82b5d3ccd2d2e1f217b9525ef7007ab918674c619c59",
+      "local": "b64b31a8edc8c8b3765d82b5d3ccd2d2e1f217b9525ef7007ab918674c619c59",
+      "status": "identical"
+    },
+    "src/owner/PointSeedProfile.cc": {
+      "project": "ORB_SLAM3",
+      "path": "src/LocalMapping.cc",
+      "upstream": "6da465cd5b88b6278188935f7b9264d493dd88d3487a75bccf4614bd40c8a30e",
+      "local": "8502923e3f78e28f642e3420b1da18244a5d93b5f9b597e334b237836c725ed6",
+      "status": "modified"
+    }
+  }
+}

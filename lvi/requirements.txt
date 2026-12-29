@@ -1,0 +1,5 @@
+# Python 3.10, in addition to Ubuntu OpenCV contrib and ROS 2 Humble
+numpy>=1.21.5,<1.25
+scipy>=1.8,<1.11
+pandas>=1.5,<2.4
+PyYAML>=5.4,<7

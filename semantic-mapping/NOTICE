@@ -1,0 +1,17 @@
+LVI Semantic Mapping
+
+This distribution contains offline mapping code, a generated-scene example and
+regression tests. Runtime libraries are installed separately. No checkpoints,
+training datasets, recorded scenes, model outputs or sensor drivers are bundled.
+
+The optional SAM worker uses Meta SAM 2.1 and its original checkpoint.
+Neither the runtime nor the weights are included in this distribution.
+The optional two-image annotation step calls a separately installed Codex CLI.
+The optional text encoder can read a locally supplied BGE model. The LiDAR reader
+interprets the Livox CustomMsg data format. See THIRD_PARTY.md for upstream
+references and the distribution boundary.
+
+Starting with source release 0.4.0, independent project code is
+distributed for noncommercial research under the accompanying LICENSE.
+This does not change rights previously granted on copies distributed
+under Apache-2.0. External packages retain their own terms.

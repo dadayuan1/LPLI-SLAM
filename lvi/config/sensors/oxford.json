@@ -1,0 +1,145 @@
+{
+  "calibration": {
+    "dataset": "synthetic",
+    "T_BL": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_BC": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "T_CL": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "intrinsics": [
+      400.0,
+      400.0,
+      360.0,
+      270.0
+    ],
+    "imu_time_offset_s": 0,
+    "imu_sample_variance": {
+      "gyro": 1e-05,
+      "acc": 0.001,
+      "gyro_bias": 1e-08,
+      "acc_bias": 1e-06
+    },
+    "bootstrap_covariance": {
+      "order": [
+        "position",
+        "right_rotation",
+        "lidar_rotation",
+        "lidar_translation",
+        "velocity",
+        "gyro_bias",
+        "acc_bias",
+        "gravity_tangent"
+      ],
+      "pose_velocity_bias_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "columns": "P0_0 ... P22_22, row major"
+    },
+    "acceleration_scaling": "Use states.csv accel_scale; apply raw_acc*scale before subtracting ba. gyro is rad/s, scaled acc is m/s^2.",
+    "imu_noise_convention": "Nominal 200Hz sample covariance; enabled continuous mode divides by 200*actual_dt in BOTH ESIKF and BA.",
+    "example_only": true
+  },
+  "camera": {
+    "width": 720,
+    "height": 540,
+    "fps": 5
+  },
+  "lidar": {
+    "scan_line": 64,
+    "scan_rate": 10,
+    "timestamp_unit": 3
+  },
+  "imu": {
+    "acc_cov": 0.001,
+    "gyr_cov": 1e-05,
+    "b_acc_cov": 1e-06,
+    "b_gyr_cov": 1e-08
+  }
+}

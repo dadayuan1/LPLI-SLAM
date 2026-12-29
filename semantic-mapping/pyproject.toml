@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lvi-semantic-mapping"
+version = "0.4.1"
+description = "Offline 3D instance mapping from exposure-synchronized LiDAR, masks and text"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LicenseRef-LPLI-SLAM-Research"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY.md"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.8",
+    "opencv-python>=4.5.4",
+]
+
+[project.optional-dependencies]
+text = [
+    "torch>=2.6",
+    "transformers==4.51.3",
+    "tokenizers==0.21.4",
+    "safetensors>=0.4.3",
+]
+
+[project.scripts]
+semantic-mapping = "semantic_mapping.__main__:main"
+
+[tool.setuptools]
+packages = ["semantic_mapping"]
+include-package-data = false

@@ -1,0 +1,25 @@
+# C2C5C: read-only committed dense map query, one image timestamp.
+uint64 request_id
+float64 image_stamp
+float64 lio_ready_stamp
+uint32 width
+uint32 height
+float64[9] k
+float64[] distortion
+float64[9] r_wc
+float64[3] t_wc
+float32 min_z
+float32 max_z
+int32 margin_px
+---
+bool success
+string status
+uint64 request_id
+float64 image_stamp
+uint64 world_epoch
+uint64 map_version
+uint32 scan_count
+uint32 input_points
+uint32[] pixel_index
+float32[] depth_z
+float32[] source_world_xyz

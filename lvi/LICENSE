@@ -1,0 +1,29 @@
+LPLI-SLAM localization source distribution
+
+This directory contains works under different terms. Preserve the file
+notices, the applicable licenses and the modification records. The research
+license in ../LICENSE applies only to independent original work for which
+no separate terms apply. It adds no restrictions to the following works.
+
+* The FAST-LIO ROS 2 derivative in src/fast_lio and its integrated changes
+  are distributed under GNU GPL version 2. See src/fast_lio/LICENSE.
+  The ikd-Tree changes in loop/adapters/ikd and the FAST-LIO tree port
+  follow GPL version 2. Retain the BSD notices in the LOAM, MTK and IKFoM
+  files. The package manifest does not offer the entire package under BSD.
+* ORB-SLAM3 and its covered modifications use GNU GPL version 3, with the
+  later-version option where specified by the source headers. See
+  src/orb/LICENSE. This includes ORB-derived files in src/owner and
+  src/ba/native_imu. Integrated extensions of this covered work, including
+  ORB-specific hooks and adapters, are not subject to a research-only term.
+* Preserve the separate terms of included libraries and message packages:
+    src/orb/Thirdparty/g2o/license-bsd.txt   BSD-2-Clause
+    src/orb/Thirdparty/Sophus/LICENSE.txt   MIT
+    src/guide/elsed/LICENSE                 Apache-2.0
+    src/livox/LICENSE.txt                   MIT for the two listed messages
+    src/interfaces/LICENSE                  MIT for lvi_interfaces
+  Additional attributions appear in the source files themselves.
+
+See THIRD_PARTY.md, loop/THIRD_PARTY.md and docs/changes.md for provenance,
+file-level exceptions, local build dependencies and changes. The local
+assembler obtains the upstream ikd-Tree and DBoW2 sources with their license
+texts. Neither those downloads nor linked binaries are in this package.

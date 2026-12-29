@@ -1,0 +1,78 @@
+{
+  "src/orb/Thirdparty/DBoW2/DBoW2/BowVector.cpp": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DBoW2/BowVector.cpp",
+    "sha256": "f76ad8baec12b6060cf5092f6cbfc9bb6ed1d3d5614f0040fd09db5bbce33f62"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/BowVector.h": {
+    "url": "https://raw.githubusercontent.com/UZ-SLAMLab/ORB_SLAM3/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/Thirdparty/DBoW2/DBoW2/BowVector.h",
+    "sha256": "9a121a367ac87c1a0069439963e841f82b081ba3e5906d6dc0da12bef484cd0f"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/FClass.h": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DBoW2/FClass.h",
+    "sha256": "1dea5764e97e2fcb0bab344da8c2bef2df94c404911457775a30c83072bb3e54"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/FORB.cpp": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DBoW2/FORB.cpp",
+    "sha256": "e07667aa870c7776818833c1b6fe285527b455005beed7ce58826f240699ac03"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/FORB.h": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DBoW2/FORB.h",
+    "sha256": "fc3b8e44b917e45b49cc7ccd52490dd4ea22c56d9b957436f42e8ce1b8d005b7"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/FeatureVector.cpp": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DBoW2/FeatureVector.cpp",
+    "sha256": "9f5917c60d9839c52a6cbfcb9d42cc92ef8349f646feb9748949dc8593fec706"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/FeatureVector.h": {
+    "url": "https://raw.githubusercontent.com/UZ-SLAMLab/ORB_SLAM3/4452a3c4ab75b1cde34e5505a36ec3f9edcdc4c4/Thirdparty/DBoW2/DBoW2/FeatureVector.h",
+    "sha256": "8bc2e9b7e520e7c813894c5333b5aea960087c45f770a15e3d1c11fac7e72222"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/ScoringObject.cpp": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DBoW2/ScoringObject.cpp",
+    "sha256": "6de0c097cf24426d1abc2a186fa2b2f0008eceaae9e3e0022f2ac891529e6f8b"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/ScoringObject.h": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DBoW2/ScoringObject.h",
+    "sha256": "e793d64ede998794914c33136995bfd6d0efc720c13db8b5f29b95fbf90ec023"
+  },
+  "src/orb/Thirdparty/DBoW2/DBoW2/TemplatedVocabulary.h": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DBoW2/TemplatedVocabulary.h",
+    "sha256": "e74ba45e695eaa4a469001c66f61d076712ebd6fa7cc7b0ffad4bfc2ad8aa94b"
+  },
+  "src/orb/Thirdparty/DBoW2/DUtils/Random.cpp": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DUtils/Random.cpp",
+    "sha256": "7c7e5f675e7b13bb8769f0fc0292a30e34d577179254ac1954ca8c8f610078ec"
+  },
+  "src/orb/Thirdparty/DBoW2/DUtils/Random.h": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DUtils/Random.h",
+    "sha256": "dff225924c34969f89c4f642e34b50a9defcf6037604b99bacdabf731d5ff452"
+  },
+  "src/orb/Thirdparty/DBoW2/DUtils/Timestamp.cpp": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DUtils/Timestamp.cpp",
+    "sha256": "886a1d8c20e196602a78a12c8664d524a2822652e8dbd9197393f9770d646f3a"
+  },
+  "src/orb/Thirdparty/DBoW2/DUtils/Timestamp.h": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/DUtils/Timestamp.h",
+    "sha256": "b1cbdad7ca368c044ff1ce72ed8799e235bff2d99016b8f9733f70a36fb5f07a"
+  },
+  "src/orb/Thirdparty/DBoW2/README.txt": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/README.txt",
+    "sha256": "7c6369146420510c6a373e573c4b167987400a3f32ed72dafb65e90cda15feb1"
+  },
+  "src/fast_lio/include/ikd-Tree/ikd_Tree.cpp": {
+    "url": "https://raw.githubusercontent.com/hku-mars/ikd-Tree/b98310623744517400102c2a0badce316cbfbcd3/ikd-Tree/ikd_Tree.cpp",
+    "sha256": "cc4f816c79c52806eb321c3d94f3b968e668e702d55f6a97d9ba3ded0cdd1299"
+  },
+  "src/fast_lio/include/ikd-Tree/ikd_Tree.h": {
+    "url": "https://raw.githubusercontent.com/hku-mars/ikd-Tree/b98310623744517400102c2a0badce316cbfbcd3/ikd-Tree/ikd_Tree.h",
+    "sha256": "32b63d3e86259a55cabf896b819123150e127fd7e64ba60a4c35a2fb0d3eb210"
+  },
+  "src/fast_lio/include/ikd-Tree/LICENSE": {
+    "url": "https://raw.githubusercontent.com/hku-mars/ikd-Tree/b98310623744517400102c2a0badce316cbfbcd3/LICENSE",
+    "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+  },
+  "src/orb/Thirdparty/DBoW2/LICENSE.txt": {
+    "url": "https://raw.githubusercontent.com/raulmur/ORB_SLAM2/f2e6f51cdc8d067655d90a78c06261378e07e8f3/Thirdparty/DBoW2/LICENSE.txt",
+    "sha256": "ad22a7fc36c72bd4016bb3ae49437d0433eaa74e3c4768cadebcd0f3236e5aae"
+  }
+}

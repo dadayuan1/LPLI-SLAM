@@ -1,0 +1,976 @@
+{
+  "ikd_Tree.h": [
+    {
+      "start": 0,
+      "remove": 0,
+      "insert": [
+        "// Modified for LPLI-SLAM, 2026-12-29. GPL-2.0-only. See LICENSE and lvi/docs/changes.md."
+      ]
+    },
+    {
+      "start": 3,
+      "remove": 1,
+      "insert": [
+        "#include <deque>",
+        "#include <array>",
+        "#include <vector>",
+        "#include <atomic>",
+        3,
+        "#include <shared_mutex>",
+        "#include <mutex>"
+      ]
+    },
+    {
+      "start": 9,
+      "remove": 1,
+      "insert": [
+        "#include <memory.h>"
+      ]
+    },
+    {
+      "start": 17,
+      "remove": 1,
+      "insert": []
+    },
+    {
+      "start": 19,
+      "remove": 11,
+      "insert": [
+        "",
+        19
+      ]
+    },
+    {
+      "start": 40,
+      "remove": 19,
+      "insert": [
+        "",
+        "template <typename PointType>"
+      ]
+    },
+    {
+      "start": 61,
+      "remove": 1,
+      "insert": [
+        "    using PointVector = std::vector<PointType, Eigen::aligned_allocator<PointType>>;"
+      ]
+    },
+    {
+      "start": 62,
+      "remove": 1,
+      "insert": [
+        "    using Ptr = std::shared_ptr<KD_TREE<PointType>>;"
+      ]
+    },
+    {
+      "start": 64,
+      "remove": 14,
+      "insert": []
+    },
+    {
+      "start": 81,
+      "remove": 0,
+      "insert": [
+        69,
+        "        bool tree_deleted = false;",
+        71,
+        72,
+        "        // Readers test these flags before taking push_down_mutex_lock.",
+        "        // Clearing a flag publishes the corresponding child's updates.",
+        "        std::atomic<bool> need_push_down_to_left{false};",
+        "        std::atomic<bool> need_push_down_to_right{false};",
+        75,
+        64,
+        "        int division_axis;",
+        66,
+        67,
+        68,
+        76,
+        77
+      ]
+    },
+    {
+      "start": 88,
+      "remove": 1,
+      "insert": [
+        "        PointType point{};"
+      ]
+    },
+    {
+      "start": 89,
+      "remove": 1,
+      "insert": [
+        "        BoxPointType boxpoint{};"
+      ]
+    },
+    {
+      "start": 90,
+      "remove": 1,
+      "insert": [
+        "        bool tree_deleted = false, tree_downsample_deleted = false;"
+      ]
+    },
+    {
+      "start": 91,
+      "remove": 1,
+      "insert": [
+        "        operation_set op = ADD_POINT;"
+      ]
+    },
+    {
+      "start": 109,
+      "remove": 1,
+      "insert": [
+        "        MANUAL_HEAP(int max_capacity = 100) : heap(max_capacity), cap(max_capacity) {}",
+        "",
+        "        void reset(int max_capacity)",
+        "        {",
+        "            clear();",
+        "            if (max_capacity > cap)",
+        "            {",
+        "                heap.resize(max_capacity);"
+      ]
+    },
+    {
+      "start": 111,
+      "remove": 2,
+      "insert": []
+    },
+    {
+      "start": 115,
+      "remove": 1,
+      "insert": [
+        "        }"
+      ]
+    },
+    {
+      "start": 125,
+      "remove": 1,
+      "insert": [
+        "        const PointType_CMP &top() const",
+        "        {",
+        "            return heap[0];",
+        "        }"
+      ]
+    },
+    {
+      "start": 137,
+      "remove": 1,
+      "insert": [
+        "        void clear()",
+        "        {",
+        "            heap_size = 0;",
+        "            return;",
+        "        }"
+      ]
+    },
+    {
+      "start": 139,
+      "remove": 3,
+      "insert": [
+        "        std::vector<PointType_CMP, Eigen::aligned_allocator<PointType_CMP>> heap;"
+      ]
+    },
+    {
+      "start": 171,
+      "remove": 1,
+      "insert": [
+        "        int heap_size = 0;",
+        "        int cap = 0;",
+        "    };",
+        "",
+        "    // The rebuild journal must never overwrite an unconsumed operation.",
+        "    // Allocate aligned storage in pages only as writes arrive.",
+        "    using MANUAL_Q = std::queue<Operation_Logger_Type,",
+        "        std::deque<Operation_Logger_Type, Eigen::aligned_allocator<Operation_Logger_Type>>>;"
+      ]
+    },
+    {
+      "start": 175,
+      "remove": 7,
+      "insert": [
+        "    struct FiveSearch;",
+        "    // Readers retain their candidates only during one synchronous search.",
+        "    // The writer takes this gate before the writer mutex, never behind it.",
+        "    std::shared_mutex nearest_epoch;",
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        "    MANUAL_Q Rebuild_Logger;"
+      ]
+    },
+    {
+      "start": 205,
+      "remove": 1,
+      "insert": [
+        "    int Delete_by_range(KD_TREE_NODE **root, const BoxPointType &boxpoint, bool allow_rebuild, bool is_downsample);"
+      ]
+    },
+    {
+      "start": 207,
+      "remove": 1,
+      "insert": [
+        "    void Add_by_point(KD_TREE_NODE **root, const PointType &point, bool allow_rebuild, int father_axis);"
+      ]
+    },
+    {
+      "start": 209,
+      "remove": 1,
+      "insert": [
+        "    void Search(KD_TREE_NODE *root, int k_nearest, PointType point, MANUAL_HEAP &q, float max_dist);"
+      ]
+    },
+    {
+      "start": 210,
+      "remove": 1,
+      "insert": [
+        "    void Search_by_range(KD_TREE_NODE *root, const BoxPointType &boxpoint, PointVector &Storage);"
+      ]
+    },
+    {
+      "start": 227,
+      "remove": 1,
+      "insert": [
+        "    void Set_delete_criterion_param(float delete_param)",
+        "    {",
+        "        delete_criterion_param = delete_param;"
+      ]
+    },
+    {
+      "start": 228,
+      "remove": 0,
+      "insert": [
+        "    }"
+      ]
+    },
+    {
+      "start": 228,
+      "remove": 1,
+      "insert": [
+        "    void Set_balance_criterion_param(float balance_param)",
+        "    {",
+        "        balance_criterion_param = balance_param;"
+      ]
+    },
+    {
+      "start": 229,
+      "remove": 0,
+      "insert": [
+        "    }"
+      ]
+    },
+    {
+      "start": 229,
+      "remove": 1,
+      "insert": [
+        "    void set_downsample_param(float downsample_param)",
+        "    {",
+        "        downsample_size = downsample_param;"
+      ]
+    },
+    {
+      "start": 230,
+      "remove": 0,
+      "insert": [
+        "    }"
+      ]
+    },
+    {
+      "start": 235,
+      "remove": 1,
+      "insert": [
+        "    void Nearest_Search(PointType point, int k_nearest, PointVector &Nearest_Points, vector<float> &Point_Distance, float max_dist = INFINITY);"
+      ]
+    },
+    {
+      "start": 236,
+      "remove": 0,
+      "insert": [
+        "    // Pass a fresh record for every downsampled point on each new scan.",
+        "    struct ScanBound { float x=0, y=0, z=0, outside2=0; };",
+        "    bool scan_five(const PointType&, PointVector&, vector<float>&, ScanBound&);",
+        "    auto hold_insertion_batch() { return std::shared_lock<std::shared_mutex>(nearest_epoch); }"
+      ]
+    },
+    {
+      "start": 247,
+      "remove": 1,
+      "insert": [
+        "    std::size_t max_queue_size = 0;"
+      ]
+    }
+  ],
+  "ikd_Tree.cpp": [
+    {
+      "start": 0,
+      "remove": 0,
+      "insert": [
+        "// Modified for LPLI-SLAM, 2026-12-29. GPL-2.0-only. See LICENSE and lvi/docs/changes.md."
+      ]
+    },
+    {
+      "start": 8,
+      "remove": 6,
+      "insert": [
+        "#ifdef _OPENMP",
+        "#include <omp.h>",
+        "#endif",
+        "",
+        8,
+        "KD_TREE<PointType>::KD_TREE(float delete_param, float balance_param, float box_length)",
+        "{",
+        10,
+        11,
+        12
+      ]
+    },
+    {
+      "start": 24,
+      "remove": 1,
+      "insert": [
+        "    // The sentinel aliases Root_Node; it does not own a second subtree.",
+        "    if (STATIC_ROOT_NODE) {",
+        "        pthread_mutex_destroy(&STATIC_ROOT_NODE->push_down_mutex_lock);"
+      ]
+    },
+    {
+      "start": 25,
+      "remove": 1,
+      "insert": [
+        "        delete STATIC_ROOT_NODE;"
+      ]
+    },
+    {
+      "start": 28,
+      "remove": 13,
+      "insert": []
+    },
+    {
+      "start": 60,
+      "remove": 1,
+      "insert": [
+        "    root->node_range_z[1] = 0.0f;",
+        "    root->radius_sq = 0.0f;"
+      ]
+    },
+    {
+      "start": 184,
+      "remove": 0,
+      "insert": [
+        "    // No worker or external tree users remain at destruction.",
+        "    Rebuild_Ptr = nullptr;",
+        "    rebuild_flag = false;"
+      ]
+    },
+    {
+      "start": 199,
+      "remove": 4,
+      "insert": [
+        "",
+        "#ifdef _OPENMP",
+        "namespace",
+        "{",
+        "template <class Node, class Points>",
+        "struct SnapshotChunk",
+        "{",
+        "    Node *subtree = nullptr;",
+        "    Points live, removed;",
+        "};",
+        "",
+        "// The rebuild worker holds the writer, search and removed-point gates. Push",
+        "// pending flags through each split before handing out disjoint subtrees.",
+        "template <class Node, class Points, class PushDown>",
+        "void flatten_snapshot(Node *root, int workers, PushDown push_down,",
+        "                      std::vector<SnapshotChunk<Node, Points>> &chunks)",
+        "{",
+        "    const int cutoff = std::max(4096, root->TreeSize / (8 * workers));",
+        "    auto split = [&](auto &self, Node *node, int depth) -> void {",
+        "        if (!node)",
+        157,
+        "        if (node->TreeSize <= cutoff || depth >= 24)",
+        "        {",
+        "            chunks.emplace_back();",
+        "            chunks.back().subtree = node;",
+        157,
+        "        }",
+        "        push_down(node);",
+        "        // A split node contributes to at most one stream. Place its singleton",
+        "        // chunk before its children for live points, after them for removals.",
+        "        if (!node->point_deleted)",
+        "        {",
+        "            chunks.emplace_back();",
+        "            chunks.back().live.push_back(node->point);",
+        "        }",
+        "        self(self, node->left_son_ptr, depth + 1);",
+        "        self(self, node->right_son_ptr, depth + 1);",
+        "        if (node->point_deleted && !node->point_downsample_deleted)",
+        "        {",
+        "            chunks.emplace_back();",
+        "            chunks.back().removed.push_back(node->point);",
+        "        }",
+        "    };",
+        "    split(split, root, 0);",
+        "",
+        "    const int count = static_cast<int>(chunks.size());",
+        "#pragma omp parallel for num_threads(workers) schedule(dynamic, 1)",
+        "    for (int i = 0; i < count; ++i)",
+        "    {",
+        "        auto &chunk = chunks[i];",
+        "        Node *subtree = chunk.subtree;",
+        "        if (!subtree)",
+        "            continue;",
+        "        // Treat metadata only as a capacity hint. Each vector has one writer,",
+        "        // even if lazy deletion made the count stale and it needs to grow.",
+        "        chunk.live.reserve(std::max(0, subtree->TreeSize - subtree->invalid_point_num));",
+        "        chunk.removed.reserve(std::max(0, subtree->invalid_point_num - subtree->down_del_num));",
+        "        auto visit = [&](auto &self, Node *node) -> void {",
+        "            if (node->need_push_down_to_left || node->need_push_down_to_right)",
+        "                push_down(node);",
+        "            if (!node->point_deleted)",
+        "                chunk.live.push_back(node->point);",
+        "            if (node->left_son_ptr)",
+        "                self(self, node->left_son_ptr);",
+        "            if (node->right_son_ptr)",
+        "                self(self, node->right_son_ptr);",
+        "            if (node->point_deleted && !node->point_downsample_deleted)",
+        "                chunk.removed.push_back(node->point);",
+        "        };",
+        "        visit(visit, subtree);",
+        "    }",
+        "}",
+        "} // namespace",
+        "#endif",
+        "",
+        8,
+        "void KD_TREE<PointType>::multi_thread_rebuild()",
+        "{",
+        "    const auto stopping = [this]() {"
+      ]
+    },
+    {
+      "start": 204,
+      "remove": 1,
+      "insert": [
+        "        const bool requested = termination_flag;"
+      ]
+    },
+    {
+      "start": 206,
+      "remove": 0,
+      "insert": [
+        "        return requested;",
+        "    };"
+      ]
+    },
+    {
+      "start": 206,
+      "remove": 1,
+      "insert": [
+        "    while (!stopping())",
+        "    {"
+      ]
+    },
+    {
+      "start": 207,
+      "remove": 1,
+      "insert": [
+        207,
+        "        // The writer never waits for a nearest reader with working_flag_mutex",
+        "        // held: a reader may need that mutex to propagate a lazy deletion.",
+        "        std::unique_lock<std::shared_mutex> snapshot_gate(nearest_epoch,std::defer_lock);",
+        "        if (Rebuild_Ptr) snapshot_gate.lock();"
+      ]
+    },
+    {
+      "start": 211,
+      "remove": 12,
+      "insert": [
+        "            // Measure the snapshot while the foreground writer is blocked.",
+        "            const auto snapshot_begin = std::chrono::steady_clock::now();",
+        210,
+        "            if (!Rebuild_Logger.empty())",
+        "            {",
+        212,
+        "            }",
+        214,
+        "            if (*Rebuild_Ptr == Root_Node)",
+        "            {",
+        216,
+        217,
+        218,
+        219,
+        "            }",
+        "            KD_TREE_NODE *old_root_node = (*Rebuild_Ptr);",
+        "            KD_TREE_NODE *father_ptr = (*Rebuild_Ptr)->father_ptr;"
+      ]
+    },
+    {
+      "start": 223,
+      "remove": 1,
+      "insert": [
+        "            // Only the rebuild worker owns this scratch space. Keep capacity",
+        "            // across rebuilds and reserve the live subtree before flatten().",
+        "            Rebuild_PCL_Storage.clear();",
+        "            const int snapshot_nodes = old_root_node->TreeSize;",
+        "            const int invalid = old_root_node->invalid_point_num;",
+        "            Rebuild_PCL_Storage.reserve(std::max(0, snapshot_nodes - invalid));"
+      ]
+    },
+    {
+      "start": 235,
+      "remove": 0,
+      "insert": [
+        "            // Only non-downsample deletions are appended, in post-order.",
+        "            const int removed = std::max(0, invalid - old_root_node->down_del_num);",
+        "            const auto needed = Multithread_Points_deleted.size() + removed;",
+        "            if (needed > Multithread_Points_deleted.capacity())",
+        "                Multithread_Points_deleted.reserve(std::max(needed, 2 * Multithread_Points_deleted.capacity()));",
+        "#ifdef _OPENMP",
+        "            std::vector<SnapshotChunk<KD_TREE_NODE, PointVector>> chunks;",
+        "            const int workers = std::min(8, omp_get_max_threads());",
+        "            if (snapshot_nodes >= 65536 && workers > 1)",
+        "            {",
+        "                flatten_snapshot(old_root_node, workers, [this](KD_TREE_NODE *node) { Push_Down(node); }, chunks);",
+        "                for (const auto &chunk : chunks)",
+        "                    Multithread_Points_deleted.insert(Multithread_Points_deleted.end(),",
+        "                                                     chunk.removed.begin(), chunk.removed.end());",
+        "            }",
+        "            else",
+        "#endif"
+      ]
+    },
+    {
+      "start": 235,
+      "remove": 1,
+      "insert": [
+        "                flatten(old_root_node, Rebuild_PCL_Storage, MULTI_THREAD_REC);"
+      ]
+    },
+    {
+      "start": 244,
+      "remove": 1,
+      "insert": [
+        "            const auto snapshot_end = std::chrono::steady_clock::now();"
+      ]
+    },
+    {
+      "start": 245,
+      "remove": 0,
+      "insert": [
+        "            snapshot_gate.unlock();",
+        "            if (stopping()) {",
+        "                pthread_mutex_unlock(&rebuild_ptr_mutex_lock);",
+        "                return;",
+        "            }",
+        243,
+        "#ifdef _OPENMP",
+        "            // The private copies no longer depend on tree nodes. Assemble in",
+        "            // traversal order after unlock, while new operations are logged.",
+        "            for (const auto &chunk : chunks)",
+        "                Rebuild_PCL_Storage.insert(Rebuild_PCL_Storage.end(), chunk.live.begin(), chunk.live.end());",
+        "            chunks.clear();",
+        "#endif"
+      ]
+    },
+    {
+      "start": 246,
+      "remove": 1,
+      "insert": [
+        "            if (!Rebuild_PCL_Storage.empty())"
+      ]
+    },
+    {
+      "start": 249,
+      "remove": 3,
+      "insert": [
+        "",
+        "            // Foreground writes are already applied to the live tree. Replay",
+        "            // their ordered copies into the private tree without holding the",
+        "            // writer/reader gates. Never delay replay with per-operation sleeps.",
+        "            std::array<Operation_Logger_Type, 256> batch;",
+        "            for (;;) {",
+        249,
+        250,
+        "                pthread_mutex_lock(&termination_flag_mutex_lock);"
+      ]
+    },
+    {
+      "start": 252,
+      "remove": 1,
+      "insert": [
+        "                if (termination_flag) {"
+      ]
+    },
+    {
+      "start": 253,
+      "remove": 3,
+      "insert": [
+        "                    pthread_mutex_unlock(&termination_flag_mutex_lock);"
+      ]
+    },
+    {
+      "start": 258,
+      "remove": 1,
+      "insert": [
+        "                    if (snapshot_gate.owns_lock()) snapshot_gate.unlock();",
+        "                    pthread_mutex_unlock(&rebuild_ptr_mutex_lock);",
+        "                    // The private copy has never been linked into Root_Node.",
+        "                    // Leave the active tree for its owner to destroy after join.",
+        "                    delete_tree_nodes(&new_root_node);"
+      ]
+    },
+    {
+      "start": 259,
+      "remove": 1,
+      "insert": [
+        "                    return;"
+      ]
+    },
+    {
+      "start": 260,
+      "remove": 0,
+      "insert": [
+        "                }"
+      ]
+    },
+    {
+      "start": 260,
+      "remove": 3,
+      "insert": [
+        "                if (Rebuild_Logger.empty() && snapshot_gate.owns_lock()) {",
+        481,
+        "                    // Serialize the final decision and swap with stop_thread.",
+        "                    // Keep working_flag_mutex and the termination lock.",
+        "                    break;",
+        "                }",
+        "                pthread_mutex_unlock(&termination_flag_mutex_lock);",
+        "                const auto count = std::min(batch.size(), Rebuild_Logger.size());",
+        "                max_queue_size = std::max(max_queue_size, Rebuild_Logger.size());",
+        "                for (std::size_t i = 0; i < count; ++i) {",
+        "                    batch[i] = Rebuild_Logger.front();",
+        255
+      ]
+    },
+    {
+      "start": 264,
+      "remove": 1,
+      "insert": [
+        504,
+        "                pthread_mutex_unlock(&working_flag_mutex);",
+        "                if (!count) {",
+        "                    // Acquire the reader gate first, then check the log again.",
+        "                    snapshot_gate.lock();",
+        "                    continue;",
+        "                }",
+        "                if (snapshot_gate.owns_lock()) snapshot_gate.unlock();",
+        "                for (std::size_t i = 0; i < count; ++i)",
+        "                    run_operation(&new_root_node, batch[i]);"
+      ]
+    },
+    {
+      "start": 284,
+      "remove": 3,
+      "insert": [
+        284
+      ]
+    },
+    {
+      "start": 300,
+      "remove": 0,
+      "insert": [
+        "            rebuild_flag = false;",
+        "            pthread_mutex_unlock(&termination_flag_mutex_lock);"
+      ]
+    },
+    {
+      "start": 301,
+      "remove": 1,
+      "insert": [
+        "            snapshot_gate.unlock();",
+        "            // Emit rare slow snapshots after releasing the writer and search gates.",
+        "            const auto snapshot_us = std::chrono::duration_cast<std::chrono::microseconds>(",
+        "                snapshot_end - snapshot_begin).count();",
+        "            if (snapshot_us >= 5000)",
+        "                fprintf(stderr, \"[ikd_snapshot] steady_start_ns=%lld writer_lock_us=%lld nodes=%d live=%zu\\n\",",
+        "                        static_cast<long long>(std::chrono::duration_cast<std::chrono::nanoseconds>(",
+        "                            snapshot_begin.time_since_epoch()).count()),",
+        "                        static_cast<long long>(snapshot_us), snapshot_nodes, Rebuild_PCL_Storage.size());"
+      ]
+    },
+    {
+      "start": 307,
+      "remove": 4,
+      "insert": [
+        "        pthread_mutex_unlock(&rebuild_ptr_mutex_lock);"
+      ]
+    },
+    {
+      "start": 318,
+      "remove": 0,
+      "insert": [
+        "    if (!*root && operation.op != ADD_POINT) return;"
+      ]
+    },
+    {
+      "start": 321,
+      "remove": 1,
+      "insert": [
+        "        Add_by_point(root, operation.point, false, *root ? (*root)->division_axis : 2);"
+      ]
+    },
+    {
+      "start": 365,
+      "remove": 2,
+      "insert": [
+        "",
+        "#include \"exact_five.inc\"",
+        "",
+        8,
+        "void KD_TREE<PointType>::Nearest_Search(PointType point, int k_nearest, PointVector &Nearest_Points, vector<float> &Point_Distance, float max_dist)",
+        "{"
+      ]
+    },
+    {
+      "start": 367,
+      "remove": 2,
+      "insert": [
+        "    // Search is synchronous. OpenMP workers never share a candidate heap.",
+        "    if (k_nearest <= 0)",
+        "    {",
+        "        Nearest_Points.clear();"
+      ]
+    },
+    {
+      "start": 369,
+      "remove": 1,
+      "insert": [
+        "        Point_Distance.clear();",
+        151,
+        "    }",
+        "    if (k_nearest == 5 && max_dist == INFINITY) {",
+        "        FiveSearch(*this,point).run(Nearest_Points,Point_Distance);",
+        151,
+        "    }",
+        "    static thread_local MANUAL_HEAP q(0);",
+        "    q.reset(k_nearest); // Search pops before pushing a replacement at capacity."
+      ]
+    },
+    {
+      "start": 388,
+      "remove": 1,
+      "insert": [
+        "    // Pop in the same order. Filling from the end gives the original",
+        "    // nearest-first order, including ties, without repeated front inserts.",
+        "    Nearest_Points.resize(k_found);"
+      ]
+    },
+    {
+      "start": 389,
+      "remove": 1,
+      "insert": [
+        "    Point_Distance.resize(k_found);"
+      ]
+    },
+    {
+      "start": 390,
+      "remove": 1,
+      "insert": [
+        "    for (int i = k_found; i-- > 0;)",
+        "    {"
+      ]
+    },
+    {
+      "start": 391,
+      "remove": 1,
+      "insert": [
+        "        const auto &item = q.top();",
+        "        Nearest_Points[i] = item.point;"
+      ]
+    },
+    {
+      "start": 392,
+      "remove": 1,
+      "insert": [
+        "        Point_Distance[i] = item.dist;"
+      ]
+    },
+    {
+      "start": 432,
+      "remove": 1,
+      "insert": [
+        "            Downsample_Storage.clear();"
+      ]
+    },
+    {
+      "start": 647,
+      "remove": 1,
+      "insert": [
+        "int KD_TREE<PointType>::Delete_by_range(KD_TREE_NODE **root, const BoxPointType &boxpoint, bool allow_rebuild, bool is_downsample)",
+        "{"
+      ]
+    },
+    {
+      "start": 650,
+      "remove": 0,
+      "insert": [
+        "    if ((*root)->need_push_down_to_left || (*root)->need_push_down_to_right)"
+      ]
+    },
+    {
+      "start": 674,
+      "remove": 5,
+      "insert": []
+    },
+    {
+      "start": 685,
+      "remove": 1,
+      "insert": [
+        685,
+        "            Operation_Logger_Type delete_box_log{};",
+        "            delete_box_log.op = is_downsample ? DOWNSAMPLE_DELETE : DELETE_BOX;",
+        "            delete_box_log.boxpoint = boxpoint;"
+      ]
+    },
+    {
+      "start": 697,
+      "remove": 1,
+      "insert": [
+        685,
+        "            Operation_Logger_Type delete_box_log{};",
+        "            delete_box_log.op = is_downsample ? DOWNSAMPLE_DELETE : DELETE_BOX;",
+        "            delete_box_log.boxpoint = boxpoint;"
+      ]
+    },
+    {
+      "start": 817,
+      "remove": 1,
+      "insert": [
+        "void KD_TREE<PointType>::Add_by_point(KD_TREE_NODE **root, const PointType &point, bool allow_rebuild, int father_axis)",
+        "{"
+      ]
+    },
+    {
+      "start": 827,
+      "remove": 4,
+      "insert": [
+        "    if ((*root)->need_push_down_to_left || (*root)->need_push_down_to_right)"
+      ]
+    },
+    {
+      "start": 832,
+      "remove": 2,
+      "insert": [
+        "    const auto axis = (*root)->division_axis;",
+        "    const bool left = (axis == 0 && point.x < (*root)->point.x)",
+        "                   || (axis == 1 && point.y < (*root)->point.y)",
+        "                   || (axis == 2 && point.z < (*root)->point.z);",
+        "    auto **child = left ? &(*root)->left_son_ptr : &(*root)->right_son_ptr;",
+        "    if (Rebuild_Ptr == nullptr || *child != *Rebuild_Ptr)",
+        "    {"
+      ]
+    },
+    {
+      "start": 834,
+      "remove": 1,
+      "insert": [
+        "        Add_by_point(child, point, allow_rebuild, axis);"
+      ]
+    },
+    {
+      "start": 837,
+      "remove": 1,
+      "insert": [
+        "        Add_by_point(child, point, false, axis);"
+      ]
+    },
+    {
+      "start": 839,
+      "remove": 0,
+      "insert": [
+        "            // Construct a journal entry only for a write to the active rebuild.",
+        "            Operation_Logger_Type add_log{};",
+        "            add_log.op = ADD_POINT;",
+        "            add_log.point = point;"
+      ]
+    },
+    {
+      "start": 844,
+      "remove": 14,
+      "insert": []
+    },
+    {
+      "start": 868,
+      "remove": 1,
+      "insert": [
+        "void KD_TREE<PointType>::Search(KD_TREE_NODE *root, int k_nearest, PointType point, MANUAL_HEAP &q, float max_dist)",
+        "{"
+      ]
+    },
+    {
+      "start": 870,
+      "remove": 1,
+      "insert": [
+        "    float cur_dist = calc_box_dist(root, point);"
+      ]
+    },
+    {
+      "start": 871,
+      "remove": 1,
+      "insert": [
+        "    float max_dist_sqr = max_dist * max_dist;"
+      ]
+    },
+    {
+      "start": 1015,
+      "remove": 1,
+      "insert": [
+        "void KD_TREE<PointType>::Search_by_range(KD_TREE_NODE *root, const BoxPointType &boxpoint, PointVector &Storage)",
+        "{"
+      ]
+    },
+    {
+      "start": 1017,
+      "remove": 0,
+      "insert": [
+        "    if (root->need_push_down_to_left || root->need_push_down_to_right)"
+      ]
+    },
+    {
+      "start": 1110,
+      "remove": 1,
+      "insert": [
+        "    if (root == nullptr || (!root->need_push_down_to_left && !root->need_push_down_to_right))",
+        151
+      ]
+    },
+    {
+      "start": 1356,
+      "remove": 1,
+      "insert": []
+    },
+    {
+      "start": 1397,
+      "remove": 50,
+      "insert": [
+        "",
+        "",
+        "",
+        "",
+        1396,
+        "",
+        "",
+        1446
+      ]
+    },
+    {
+      "start": 1449,
+      "remove": 0,
+      "insert": [
+        ""
+      ]
+    }
+  ]
+}

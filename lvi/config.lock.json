@@ -1,0 +1,8 @@
+{
+  "config/dds_shm.xml": "0a5d0f167d754307d16d1e61e7636d64954db5d37eadb39dcdf380243e521997",
+  "config/default.yaml": "6a1d9c47f0c7637cac15197fce051c960d4a44f477d789f9dcd5ae27e52de497",
+  "config/sensors/indoor02.json": "4be7ef6380c25b2354ed0e3977bedb5ed1a4ec412f4ecfe9ffefa854aabcf334",
+  "config/sensors/lab.json": "b71707ff74a45a0a8b6d8a516baae32557f9436df8265335cdde8778690ffbf9",
+  "config/sensors/oxford.json": "b0c45548c2f3e43f78b56da5c99128867e51de4809774d86b9ddd607278d330d",
+  "config/sensors/uzh.json": "b71707ff74a45a0a8b6d8a516baae32557f9436df8265335cdde8778690ffbf9"
+}
