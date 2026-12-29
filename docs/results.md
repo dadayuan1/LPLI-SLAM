@@ -2,13 +2,13 @@
 
 下列结果按运行版本分别列出。定位回放和语义建图使用不同的关键帧集合。表格中的误差来自已保存的历史运行，未把旧版精度作为新版本的承诺。
 
-## 定位精度与方法对比
+## 定位精度与评测方法
 
 [首页精度表](../README.md#定位精度)汇总本机保存的回放结果。2026-12-29 重新核对了定位轨迹、参考测点和共同时间戳。LAB 和 Oxford 05 采用当天发布整理前的完整回放，其他场景采用 12 月 25 日的跨数据集实验。没有用发布后的代码重新跑完整套数据。下文列出各次运行，便于区分配置和重复回放的差异。
 
 ### 如何读数
 
-只看三维**位置**。对每种方法，在指定评分区间的全部有效时刻上拟合一个旋转和平移，使估计位置与参考位置的平方距离之和最小。尺度固定为 1，禁止镜像。逐帧计算对齐后的三维欧氏距离，再取均方根（ATE RMSE）或第 95 百分位（P95）。两者都用厘米，数值越低越好。P95 在此处表示位置误差，后文标注 ms 的 P95 才是处理时延。
+只看三维**位置**。对每条轨迹，在指定评分区间的全部有效时刻上拟合一个旋转和平移，使估计位置与参考位置的平方距离之和最小。尺度固定为 1，禁止镜像。逐帧计算对齐后的三维欧氏距离，再取均方根（ATE RMSE）或第 95 百分位（P95）。两者都用厘米，数值越低越好。P95 在此处表示位置误差，后文标注 ms 的 P95 才是处理时延。
 
 - **前端**取曝光时刻的原生后验，不使用回环修正。
 - **在线输出**取每次发布时已经生效的修正。后续回环不会改变当时已发布的数值。
@@ -26,28 +26,11 @@
 
 LAB 按 IMU 原点计分，使用整数纳秒匹配，真值插值要求两侧间隔不超过 200 ms。Oxford 先按标定将 IMU 位姿转换到基座原点，真值插值间隔必须小于 250 ms。两组都排除启动时尚无后验的前三次曝光，Oxford 的 89 次纯激光补扫不计入相机时刻。两轮 Oxford 的评分时间戳完全相同，结果仍有波动。一次闭环的收益不能外推到其他场景。
 
-### 其他方法如何配对
-
-每行采用同一组曝光时刻和同一参考轨迹，独立拟合各方法的 SE(3)。以下为本机适配与回放结果，未引用论文精度。输入传感器、IMU 采样、参数和执行调度没有完全统一，不能据此给算法做通用排名。没有共同数据的组合在首页以横线标出。
-
-| 序列 | 时刻数 | LPLI-SLAM 前端 | FAST-LIVO2 视觉开启 | FAST-LIVO2 视觉关闭 | FAST-LIO2 本地改版 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| LAB Survey 2 | 1,353 | 1.705 / 3.076 | — | 4.358 / 8.431 | 2.328 / 4.252 |
-| Oxford Christ Church 05 | 3,956 | 19.579 / 33.889 | 13.136 / 21.021 | 16.803 / 28.615 | — |
-| UZH Tracking Area Run 2 | 891 | 17.638 / 28.125 | — | 19.937 / 33.430 | — |
-| TIERS Indoor02 · 7.69 Hz | 321 | 10.592 / 17.380 | — | 7.768 / 12.883 | — |
-
-表内为 **RMSE / P95（cm）**。在上述配置下，LAB 和 UZH 的 LPLI-SLAM 前端误差较小。Oxford 05 上，FAST-LIVO2 开启视觉时误差最低。Indoor02 上，FAST-LIVO2 的激光惯性输出误差较小。没有拿 LPLI-SLAM 结束后的回修轨迹与其他方法的实时里程计直接比较。
-
-- [FAST-LIVO2](https://github.com/hku-mars/FAST-LIVO2) 采用本地 [ROS 2 移植版](https://github.com/davidakhihiero/FAST-LIVO2-ROS2)。激光惯性组关闭视觉，采用原始门控设置，按相邻扫描位姿对位置线性插值、对旋转做球面插值（SLERP），不外推。Oxford 视觉组使用适配鱼眼的等距投影模型，按最近曝光一一配对，容差 2 微秒，实际最大差 239 纳秒。
-- [FAST-LIO2](https://github.com/hku-mars/FAST_LIO) 本地改版在 LAB 使用按曝光切分的激光和 IMU，匹配步长为 3，扫描与地图滤波体素均为 20 cm。输出时间戳与 LPLI-SLAM 完全一致。
-- UZH 使用合并重复时间戳、排除孤立跳点后的 IMU 参考轨迹。Indoor02 以至少 100 ms 的曝光间隔筛选，平均 7.69 Hz。离线利用部分动捕参考角速度和陀螺数据进行对时，用标定杆臂把两条估计轨迹都换到动捕标记原点。该组使用 321 个时刻，不能与后文 418 个时刻的旧回放直接相减。
-
 ### 轨迹图的读法与来源
 
-[首页全程图和局部图](../README.md#轨迹对比与误差曲线)采用上表的 LAB 和 Oxford 05 最近一轮记录。各方法的位姿先换到对应的参考测点，在全部评分时刻上各做一次 SE(3) 对齐。绘图时从所有轨迹减去首个参考位置，以同一个原点表示坐标。左图按相同的米制比例绘制 X、Y 两轴，起点与终点标在参考轨迹上。
+[首页全程图和局部图](../README.md#轨迹对比与误差曲线)采用上表的 LAB 和 Oxford 05 最近一轮记录。各阶段的位姿先换到对应的参考测点，在全部评分时刻上各做一次 SE(3) 对齐。绘图时从所有轨迹减去首个参考位置，以同一个原点表示坐标。左图按相同的米制比例绘制 X、Y 两轴，起点与终点标在参考轨迹上。
 
-右侧每个点取当时的三维位置距离，包含 Z 方向，按曝光时间连线，无平滑和峰值裁剪。各面板的纵轴范围不同。图例数值取各曲线全部评分点的均方根。图中的 FAST-LIO2 (mod.) 指本地改版，FAST-LIVO2 LVI 和 LIO 分别对应开启和关闭视觉。
+右图按曝光时间绘出每个评分时刻估计位置与真值之间的三维距离，保留全部评分点和峰值。蓝色为前端，橙色为在线输出，绿色为最终回修。LAB 三条轨迹重合，只画一条蓝线，水平虚线表示全程 RMSE。
 
 Oxford 的在线位姿在第 3,614 个评分时刻（728.79 秒）首次应用回环修正。此前，前端与在线输出的原始位置一致。由于各自的全程对齐变换使用了不同的后段轨迹，早期对齐误差也会不同。竖虚线标记修正首次用于发布位姿的时刻，不能用来推算回环算法的耗时。
 
@@ -63,44 +46,33 @@ Oxford 的在线位姿在第 3,614 个评分时刻（728.79 秒）首次应用�
 - [LAB 全程图](figures/lab-survey-2.png)与[局部图](figures/lab-survey-2-detail.png)基于 [Hilti SLAM Challenge 2021](https://huggingface.co/datasets/Hilti-Research/hilti-slam-challenge-2021) 的 LAB Survey 2，按 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) 分享。Michael Helmberger 等，2022，[The Hilti SLAM Challenge Dataset](https://doi.org/10.1109/LRA.2022.3183759)。[完整作者与原始数据说明](demo/README.md#来源与许可--attribution)。
 - [Oxford 全程图](figures/oxford-christ-church-05.png)与[局部图](figures/oxford-christ-church-05-detail.png)基于 [Oxford Spires Dataset](https://dynamic.robots.ox.ac.uk/datasets/oxford-spires/) 的 Christ Church 05，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 分享。Yifu Tao, Miguel Ángel Muñoz-Bañón, Lintong Zhang, Jiahao Wang, Lanke Frank Tarimo Fu, Maurice Fallon. *The Oxford Spires Dataset: Benchmarking Large-Scale LiDAR-Visual Localisation, Reconstruction and Radiance Field Methods*. International Journal of Robotics Research, 2025. [研究团队的引用与许可说明](https://github.com/ori-drs/oxford_spires_dataset#license)。
 
-### LAB 点线视觉的连续片段
-
-[PL-VIO](https://github.com/HeYijia/PL-VIO) 和 [PL-VINS](https://github.com/cnqiangfu/PL-VINS) 使用本机单目加 IMU 回放、各自的上游噪声参数，不输入激光。按原始曝光的整数纳秒取交集，仅保留两者都报告有效位姿、其他三种方法也有位姿且参考有效的时刻。
-
-PL-VIO 有 1,325 个有效输出，PL-VINS 有 1,322 个。初始化、重置或缺少两侧 IMU 样本使共同有效的 1,311 个时刻分成四段。重置可能改变局部原点，因此分别在每段内对齐，不跨中断拼接。首页只按长度选择第 3 段，未按误差筛选。下表列出所有片段的 **RMSE（cm）**，序号取 LPLI-SLAM 回放的曝光编号，从 1 开始。
-
-| 曝光编号 | 时刻数 | LPLI-SLAM 前端 | FAST-LIO2 本地改版 | FAST-LIVO2 视觉关闭 | PL-VIO | PL-VINS |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 19–56 | 38 | 0.569 | 0.435 | 1.917 | 223.151 | 38.674 |
-| 71–118 | 48 | 0.197 | 0.630 | 0.873 | 2431.259 | 1.488 |
-| **130–1122** | **993** | **1.277** | **2.224** | **4.603** | **6.986** | **29.438** |
-| 1125–1356 | 232 | 1.582 | 1.883 | 2.992 | 2.500 | 1.651 |
-
-前两段很短，PL-VIO 的位置误差已达到米级及以上，即使状态字段显示有效也不能说明跟踪稳定。最长段覆盖 99.205 秒。片段内单独对齐会改变误差，不能将各段 RMSE 直接平均成整段精度。
-
 ### 其他序列与覆盖范围
 
 下表为 12 月 25 日的 LPLI-SLAM 前端输出。参考覆盖不足或只回放片段时，统计范围以实际评分时刻为准。
 
 | 序列与输入 | 评分数 / 后验数 | RMSE (cm) | P95 (cm) | 评测范围 |
 | --- | ---: | ---: | ---: | --- |
+| Hilti UZH Tracking Area Run 2 | 891 / 891 | 17.638 | 28.125 | 合并重复时间戳并排除孤立跳点，使用 IMU 原点 |
+| TIERS Indoor02 · 7.69 Hz | 321 / 321 | 10.592 | 17.380 | 按标定换到 OptiTrack 动捕标记原点 |
 | Oxford Christ Church 03 · 10 Hz 第一轮 | 640 / 640 | 1.041 | 1.851 | 643 次曝光的片段，基座原点 |
 | Oxford Christ Church 03 · 10 Hz 第二轮 | 640 / 640 | 1.054 | 1.901 | 同一片段重复回放 |
 | Oxford Christ Church 03 · 5 Hz | 318 / 318 | 2.558 | 4.709 | 同一场景的降频输入 |
 | NTU VIRAL EEE 03 | 1,507 / 1,808 | 3.036 | 4.991 | 依标定换到测量棱镜，只取有参考的时刻 |
 | Newer College 06 Dynamic Spinning | 182 / 182 | 5.229 | 10.582 | 约 18.4 秒的输入片段，左相机原点 |
 
+Indoor02 以至少 100 ms 的曝光间隔筛选，离线利用部分动捕参考角速度和陀螺数据进行对时。这组数据有 321 个评分时刻，与后文 418 个时刻的旧回放覆盖范围不同。
+
 Newer College 06 到第 175 帧才出现视觉残差，只有 11 帧得到视觉支持。Hilti Basement 1 只在 **5 个静止控制点**核对测杆尖端，位置 RMSE 为 **5.965 cm**，不代表全程轨迹。GEODE Stairs Beta 仅验证运行流程与计时。Newer College Maths Easy 后段未完成视觉初始化。后两者均不报告定位精度。
 
 ### 用自己的轨迹复核
 
-先把估计和参考转换到同一物理测点，按上文规则取共同的有效时刻。为两种方法和参考分别准备按时间严格递增的 CSV 文件，表头为 `stamp_ns,px,py,pz,qx,qy,qz,qw`。时间为整数纳秒，位置用米，姿态为单位四元数。安装 NumPy 和 SciPy 后在仓库根目录运行以下命令。
+先把估计和参考转换到同一物理测点，按上文规则取共同的有效时刻。为 LPLI-SLAM 前端、在线输出和参考轨迹分别准备按时间严格递增的 CSV 文件，表头为 `stamp_ns,px,py,pz,qx,qy,qz,qw`。时间为整数纳秒，位置用米，姿态为单位四元数。安装 NumPy 和 SciPy 后在仓库根目录运行以下命令。
 
 ```bash
-python3 -B lvi/scripts/compare_poses.py method_a.csv method_b.csv reference.csv
+python3 -B lvi/scripts/compare_poses.py front.csv online.csv reference.csv
 ```
 
-读取 `baseline.se3_cm` 和 `candidate.se3_cm` 得到两条轨迹的 RMSE，`se3_p95_cm` 为位置误差 P95。`evaluated` 应与评分时刻数一致。两条估计轨迹必须同时间戳，参考时刻必须是其子集。[评分脚本](../lvi/scripts/compare_poses.py)不会代做时钟标定或缺帧插值。仓库只发布汇总结果和评测方法，不附带原始传感器数据、参考轨迹或第三方运行日志。
+读取 `baseline.se3_cm` 和 `candidate.se3_cm` 分别得到前端和在线输出的 RMSE，`se3_p95_cm` 为位置误差 P95。`evaluated` 应与评分时刻数一致。两条估计轨迹必须同时间戳，参考时刻必须是其子集。[评分脚本](../lvi/scripts/compare_poses.py)不会代做时钟标定或缺帧插值。仓库只发布汇总结果、图表和评测方法，不附带原始传感器数据、参考轨迹或运行日志。
 
 ## 单目全像素采样核对 · 2026-12-29
 

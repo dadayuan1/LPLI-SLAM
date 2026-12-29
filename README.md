@@ -12,7 +12,7 @@
 
 ## 定位精度
 
-下表均为三维位置 **ATE RMSE（cm，越低越好）**。每条轨迹在表中指定的时段内只做一次全刚体对齐 SE(3)，尺度固定为 1。LAB 和 Oxford 05 使用 2026 年 12 月 29 日的本地回放，其他场景使用 12 月 25 日的记录。[评测方法、各段结果与复核命令](docs/results.md#定位精度与方法对比)
+下表均为三维位置 **ATE RMSE（cm，越低越好）**。每条轨迹在表中指定的时段内只做一次全刚体对齐 SE(3)，尺度固定为 1。LAB 和 Oxford 05 使用 2026 年 12 月 29 日的本地回放，其他场景使用 12 月 25 日的记录。[评测方法与复核命令](docs/results.md#定位精度与评测方法)
 
 ### LPLI-SLAM 全程回放
 
@@ -23,36 +23,17 @@
 
 **在线输出**只用当时已有的回环修正。**最终回修**在回放结束后用最终位姿图修正历史轨迹。Oxford 实时输出的误差是 **18.926 cm**，最终地图对应的轨迹误差是 **9.690 cm**。
 
-### 与其他 SLAM 和里程计对比
-
-每行使用相同的曝光时刻、参考测点和真值。LPLI-SLAM 取回环前的前端输出。LVI 使用激光、相机和 IMU，LIO 只使用激光和 IMU。各方法使用本地适配版本，传感器输入、参数和回放调度有差异。粗体表示该行最低误差，横线表示缺少可配对的结果。
-
-| 序列 | 评分时刻数 | LPLI-SLAM | FAST-LIVO2 · LVI | FAST-LIVO2 · LIO | FAST-LIO2 本地改版 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Hilti LAB Survey 2 | 1,353 | **1.705** | — | 4.358 | 2.328 |
-| Oxford Christ Church 05 | 3,956 | 19.579 | **13.136** | 16.803 | — |
-| Hilti UZH Tracking Area Run 2 | 891 | **17.638** | — | 19.937 | — |
-| TIERS Indoor02 · 7.69 Hz | 321 | 10.592 | — | **7.768** | — |
-
-**LAB 点线视觉对照**　PL-VIO 和 PL-VINS 使用单目相机与 IMU。两者都有中断，因此按五种方法连续有效的时长选取最长共同片段（99.205 秒），在该段重新对齐。此处的 993 个时刻只覆盖 LAB 的一部分。
-
-| 评分时刻数 | LPLI-SLAM 前端 | FAST-LIO2 本地改版 | FAST-LIVO2 · LIO | PL-VIO | PL-VINS |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| 993 | **1.277** | 2.224 | 4.603 | 6.986 | 29.438 |
-
-[更多实测](docs/results.md#其他序列与覆盖范围)包括 Oxford Christ Church 03 同一片段的两次 10 Hz 回放（1.041 / 1.054 cm）、NTU VIRAL EEE 03 有参考的部分（3.036 cm）及 Newer College 06 短片段（5.229 cm）。
-
 ### 轨迹对比与误差曲线
 
-左图叠加前端轨迹（蓝色实线）与真值（黑色虚线），圆点和方块分别标记起点与终点。右上图展示 LPLI-SLAM 各阶段的三维位置误差，右下图对比同一时刻的前端与其他里程计。横轴从首个评分时刻开始计时。曲线保留全部评分点，图例中的数值为全程 RMSE（cm）。
+左图叠加前端轨迹（蓝色实线）与真值（黑色虚线），圆点和方块分别标记起点与终点。右图展示 LPLI-SLAM 前端、在线输出和最终回修的三维位置误差。横轴从首个评分时刻开始计时。曲线保留全部评分点，图例中的数值为全程 RMSE（cm）。
 
 **LAB Survey 2** · 1,353 个时刻。全程没有回环，前端、在线和最终轨迹重合。
 
-[![LAB 俯视轨迹与逐时刻三维位置误差，LPLI-SLAM 全程 RMSE 为 1.705 cm，对比 FAST-LIO2 本地改版和 FAST-LIVO2 激光惯性模式](docs/figures/lab-survey-2.png)](docs/figures/lab-survey-2.png)
+[![LAB 俯视轨迹与逐时刻三维位置误差，LPLI-SLAM 全程 RMSE 为 1.705 cm](docs/figures/lab-survey-2.png)](docs/figures/lab-survey-2.png)
 
-**Oxford Christ Church 05** · 3,956 个时刻。右上图竖虚线标出在线回环修正首次生效的时刻（728.79 秒）。三条轨迹分别用全程数据拟合刚体变换，因此回环前的蓝、橙误差曲线也会有差别。
+**Oxford Christ Church 05** · 3,956 个时刻。右图竖虚线标出在线回环修正首次生效的时刻（728.79 秒）。三条轨迹分别用全程数据拟合刚体变换，因此回环前的蓝、橙误差曲线也会有差别。
 
-[![Oxford 俯视轨迹与三维误差曲线，前端、在线和最终回修的 RMSE 分别为 19.579、18.926、9.690 cm，另与 FAST-LIVO2 两种模式对比](docs/figures/oxford-christ-church-05.png)](docs/figures/oxford-christ-church-05.png)
+[![Oxford 俯视轨迹与三维误差曲线，前端、在线和最终回修的 RMSE 分别为 19.579、18.926、9.690 cm](docs/figures/oxford-christ-church-05.png)](docs/figures/oxford-christ-church-05.png)
 
 <details>
 <summary>展开查看前端误差峰值前后两秒的 X、Y、Z 轨迹</summary>
@@ -61,7 +42,7 @@
 
 **LAB** 在 112.61 秒达到峰值 6.52 cm，偏差主要在 X 和 Y 方向。
 
-[![LAB 峰值前后，真值与各方法在 X、Y、Z 三个方向的位置](docs/figures/lab-survey-2-detail.png)](docs/figures/lab-survey-2-detail.png)
+[![LAB 峰值前后，真值与 LPLI-SLAM 在 X、Y、Z 三个方向的位置](docs/figures/lab-survey-2-detail.png)](docs/figures/lab-survey-2-detail.png)
 
 **Oxford** 在 751.99 秒达到峰值 45.19 cm，其中 Z 方向偏差为 43.82 cm。仅看俯视轨迹很难发现这部分高度误差。
 
@@ -70,6 +51,18 @@
 </details>
 
 [读图方法与数据署名](docs/results.md#轨迹图的读法与来源) · LAB 图改编自 Hilti SLAM Challenge 2021（[CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/)），Oxford 图改编自 Oxford Spires（[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)）。
+
+### 其他序列的前端精度
+
+| 序列 | 评分时刻数 | ATE RMSE (cm) |
+| --- | ---: | ---: |
+| Hilti UZH Tracking Area Run 2 | 891 | 17.638 |
+| TIERS Indoor02 · 7.69 Hz | 321 | 10.592 |
+| Oxford Christ Church 03 · 同一片段两次 10 Hz 回放 | 每轮 640 | 1.041 / 1.054 |
+| NTU VIRAL EEE 03 · 有参考的部分 | 1,507 | 3.036 |
+| Newer College 06 Dynamic Spinning · 约 18.4 秒片段 | 182 | 5.229 |
+
+[查看各序列的参考覆盖范围与误差 P95](docs/results.md#其他序列与覆盖范围)
 
 ## 下载后先跑一个例子
 
