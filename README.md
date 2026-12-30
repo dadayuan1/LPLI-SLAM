@@ -10,6 +10,12 @@
 
 图和视频来自 Hilti SLAM Challenge 2021，Helmberger 等，2022。LPLI-SLAM 改编，按 [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/) 分享。运动段约 7.2 倍速。下载仓库后双击 `docs/demo/index.html`，可直接跳到第 684 扫的相机对照。
 
+## 系统架构
+
+[![ROS 2 数据回放经激光惯性与点线视觉前端进入 ESIKF，输出局部位姿。回环节点提供全局位姿并分块修正在线点云地图。](docs/figures/ros2-pipeline.svg)](docs/figures/ros2-pipeline.svg)
+
+[定位前端](lvi/docs/architecture.md)按曝光时刻对齐点云、IMU 和图像。激光匹配先完成时，最多等待视觉观测 40 ms。[在线建图](online-mapping/README.md)通过共享内存读取降采样前的全量去畸变点云，与同一时刻的位姿配对。[回环](lvi/loop/README.md)独立修正全局位姿和历史地图，保持前端里程计连续。
+
 ## 定位精度
 
 下表均为三维位置 **ATE RMSE（cm，越低越好）**。每条轨迹在表中指定的时段内只做一次全刚体对齐 SE(3)，尺度固定为 1。LAB 和 Oxford 05 使用 2026 年 12 月 29 日的本地回放，其他场景使用 12 月 25 日的记录。[评测方法与复核命令](docs/results.md#定位精度与评测方法)

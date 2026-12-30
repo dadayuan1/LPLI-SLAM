@@ -12,8 +12,9 @@ from tempfile import TemporaryDirectory
 
 
 ROOT = Path(__file__).resolve().parents[1]
-# Only these reviewed adaptations are distributed. Never allow a whole extension.
+# Pin each reviewed diagram and dataset adaptation. Never allow a whole extension.
 MEDIA = {
+    "docs/figures/ros2-pipeline.svg": "5f71ca1d089918e00f6ec8f2c213801957dce1fbb28fb630e450269ed27f60fb",
     "docs/figures/lab-survey-2.png": "ec23032787dcc3158f02e8973a20a31b09d8f33a1f365bddf39c16cd9019bc0c",
     "docs/figures/lab-survey-2-detail.png": "8e40c313c0af381fc8f78c61407220433cb359be08ce4595769dfe6d6e0c30a1",
     "docs/figures/oxford-christ-church-05.png": "08b7b339829e52ce25914031701e1a02ed938e71ccd2cff4358e428ee2cc0879",
