@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="792" viewBox="0 0 1080 792" role="img" aria-labelledby="title desc" lang="zh-CN">
-  <title id="title">LPLI-SLAM · ROS 2 定位、回环与在线建图</title>
-  <desc id="desc">激光雷达和 IMU 进入 FAST-LIO2，相机图像进入点线视觉前端。视觉前端接收预测位姿并查询激光深度。ESIKF 联合点面残差和视觉点线观测，输出局部位姿。回环节点独立计算全局位姿。在线建图通过共享内存接收全量去畸变点云，按关键帧分块应用回环修正。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1100" viewBox="0 0 1080 1100" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">LPLI-SLAM · ROS 2 定位与回环、在线建图、离线语义建图及 NeRF 重建</title>
+  <desc id="desc">激光雷达和 IMU 进入 FAST-LIO2，相机图像进入点线视觉前端。视觉前端接收预测位姿并查询激光深度。ESIKF 联合点面残差和视觉点线观测，输出局部位姿。回环节点独立计算全局位姿。在线建图通过共享内存接收全量去畸变点云，按关键帧分块应用回环修正。离线 NeRF 重建从在线建图记录和同帧原图生成新视角图像、深度图和三维表面。离线语义建图使用原生关键帧位姿和同步图像、激光数据，通过实例分割和跨帧关联建立三维物体地图。</desc>
   <defs>
     <style>
       text { font-family: "Segoe UI", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif; fill: #132f4c; }
@@ -26,7 +26,7 @@
     </linearGradient>
   </defs>
 
-  <rect x="1" y="1" width="1078" height="790" rx="24" fill="#f6f9fd" stroke="#d5e1ee" stroke-width="2"/>
+  <rect x="1" y="1" width="1078" height="1098" rx="24" fill="#f6f9fd" stroke="#d5e1ee" stroke-width="2"/>
 
   <!-- Replay inputs -->
   <g stroke="#c0d1e1" stroke-width="2">
@@ -188,7 +188,60 @@
     <text x="505" y="700">局部位姿</text>
     <text x="845" y="700">全局位姿</text>
   </g>
-  <path class="wire" d="M888 726V745Q888 757 876 757H204Q192 757 192 745V728" stroke="#7654c8" stroke-dasharray="7 7" marker-end="url(#violetTip)"/>
-  <rect x="350" y="737" width="380" height="42" fill="#f6f9fd"/>
-  <text class="label violet" x="540" y="765" text-anchor="middle">回环修正 · 按关键帧分块更新</text>
+  <path class="wire" d="M856 726V745Q856 757 844 757H217Q205 757 205 745V728" stroke="#7654c8" stroke-dasharray="7 7" stroke-dashoffset="4" marker-end="url(#violetTip)"/>
+  <rect x="308" y="737" width="286" height="42" fill="#f6f9fd"/>
+  <text class="label violet" x="451" y="765" text-anchor="middle">回环后按关键帧分块修正</text>
+
+  <!-- Independent offline jobs. The semantic branch uses native keyframe poses. -->
+  <g class="wire">
+    <path class="lio" d="M111 726V836"/>
+    <path d="M635 747V766" stroke="#f6f9fd" stroke-width="18"/>
+    <path class="vis" d="M635 726V836"/>
+  </g>
+  <text x="137" y="813" class="label blue">逐扫点云、相机位姿与同帧原图</text>
+  <text x="661" y="813" class="label green">原生关键帧位姿、图像与点云</text>
+
+  <rect x="28" y="839" width="500" height="232" rx="17" fill="#e7f1ff" stroke="#8dbaf0" stroke-width="2"/>
+  <rect x="552" y="839" width="500" height="232" rx="17" fill="#e1f6f1" stroke="#75c9bb" stroke-width="2"/>
+
+  <!-- Camera rays with denser samples near a LiDAR return. -->
+  <g transform="translate(53 880)" class="icon" stroke="#2469ba">
+    <path d="M22 42 49 18 49 68Z" fill="#c6e0ff" stroke-width="2.5"/>
+    <path d="M90 4Q62 32 85 81" fill="none" stroke-width="4"/>
+    <path d="M23 42 89 13M23 42 80 42M23 42 86 73" stroke="#4084cf" stroke-width="2"/>
+    <g fill="#185bad" stroke="#e7f1ff" stroke-width="1">
+      <circle cx="57" cy="27" r="3.4"/><circle cx="69" cy="22" r="3.4"/><circle cx="76" cy="19" r="3.4"/>
+      <circle cx="55" cy="42" r="3.4"/><circle cx="67" cy="42" r="3.4"/><circle cx="74" cy="42" r="3.4"/>
+      <circle cx="55" cy="58" r="3.4"/><circle cx="67" cy="64" r="3.4"/><circle cx="74" cy="67" r="3.4"/>
+    </g>
+    <rect x="0" y="30" width="22" height="24" rx="4" fill="#f9fcff"/>
+    <path d="M22 37 33 31V53L22 47Z" fill="#276fc7"/>
+  </g>
+  <text class="title blue" x="170" y="888">离线 NeRF 重建</text>
+  <text class="sub" x="170" y="930">激光深度引导射线采样</text>
+  <text class="sub" x="170" y="964">光度与深度联合监督</text>
+
+  <!-- Separate semantic instances in 3D. -->
+  <g transform="translate(580 878)" class="icon" stroke="#048572">
+    <path d="M3 22V5H20M72 5H89V22M89 70V87H72M20 87H3V70" stroke-width="3.5"/>
+    <path d="M16 39 33 30 50 39 33 48Z" fill="#95e0cb"/>
+    <path d="M16 39V64L33 73V48Z" fill="#f6fffd"/>
+    <path d="M33 48 50 39V64L33 73Z" fill="#68cbb5"/>
+    <path d="M56 27V54A11 5 0 0 0 78 54V27" fill="#e7f3ff" stroke="#285daa"/>
+    <ellipse cx="67" cy="27" rx="11" ry="5" fill="#99cafa" stroke="#285daa"/>
+    <path d="M18 18H39" stroke-width="5"/>
+    <path d="M58 71H76" stroke="#285daa" stroke-width="5"/>
+  </g>
+  <text class="title green" x="694" y="888">离线语义建图</text>
+  <text class="sub" x="694" y="930">SAM 2.1 实例分割 · VLM 标注</text>
+  <text class="sub" x="694" y="964">点云投影与跨帧物体关联</text>
+
+  <path d="M52 991H504" stroke="#adcef3" stroke-width="1.8"/>
+  <path d="M576 991H1028" stroke="#96d8cb" stroke-width="1.8"/>
+  <g class="wire">
+    <path class="lio" d="M61 1031H93"/>
+    <path class="vis" d="M585 1031H617"/>
+  </g>
+  <text class="label blue" x="115" y="1039">新视角渲染 · 深度图 · 三维表面</text>
+  <text class="label green" x="639" y="1039">物体级语义地图 · 4 cm 体素</text>
 </svg>

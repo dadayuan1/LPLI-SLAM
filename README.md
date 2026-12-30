@@ -12,9 +12,14 @@
 
 ## 系统架构
 
-[![ROS 2 数据回放经激光惯性与点线视觉前端进入 ESIKF，输出局部位姿。回环节点提供全局位姿并分块修正在线点云地图。](docs/figures/ros2-pipeline.svg)](docs/figures/ros2-pipeline.svg)
+[![LPLI-SLAM 从 ROS 2 回放到点线激光惯性定位、回环与在线建图。离线 NeRF 读取建图记录和原图，离线语义建图读取关键帧位姿和同步传感器数据。](docs/figures/ros2-pipeline.svg)](docs/figures/ros2-pipeline.svg)
 
-[定位前端](lvi/docs/architecture.md)按曝光时刻对齐点云、IMU 和图像。激光匹配先完成时，最多等待视觉观测 40 ms。[在线建图](online-mapping/README.md)通过共享内存读取降采样前的全量去畸变点云，与同一时刻的位姿配对。[回环](lvi/loop/README.md)独立修正全局位姿和历史地图，保持前端里程计连续。
+**在线定位与建图**　[定位前端](lvi/docs/architecture.md)按曝光时刻对齐点云、IMU 和图像。激光匹配先完成时，最多等待视觉观测 40 ms。[在线建图](online-mapping/README.md)通过共享内存读取降采样前的全量去畸变点云，与同一时刻的位姿配对。[回环](lvi/loop/README.md)独立修正全局位姿和历史地图，保持前端里程计连续。
+
+**两条离线流程可独立运行**
+
+- [离线 NeRF 重建](nerf-mapping/README.md)将在线建图记录中的逐扫点云和相机位姿与原图对齐，用稀疏激光深度引导采样和训练，渲染新视角并导出深度图和三维表面。
+- [离线语义建图](docs/handoff.md)使用原生关键帧位姿和同步图像、激光数据。通过[实例分割与标注](semantic-mapping/docs/automatic.md)提取物体，结合文本相似度与点云重叠程度关联不同帧中的同一物体，为每个物体维护独立 ID 和 4 cm 体素地图。
 
 ## 定位精度
 
